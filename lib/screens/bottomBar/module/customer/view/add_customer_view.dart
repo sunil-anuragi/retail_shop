@@ -7,6 +7,7 @@ import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/customer/viewModel/customer_view_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:retail_shop/util/validators.dart';
 
 class AddCustomerView extends StatefulWidget {
   static const addCustomerView = '/addCustomerView';
@@ -25,14 +26,6 @@ class _AddCustomerViewState extends State<AddCustomerView> {
   void initState() {
     super.initState();
     controller.clearForm();
-  }
-
-  String? _validateGstin(String? v) {
-    final String text = (v ?? '').trim();
-    if (text.isEmpty) return null;
-    return RegExp(r'^\d{2}[A-Za-z0-9]{13}$').hasMatch(text)
-        ? null
-        : 'A GSTIN has 15 characters and starts with the 2-digit state code';
   }
 
   @override
@@ -74,7 +67,7 @@ class _AddCustomerViewState extends State<AddCustomerView> {
                   labelText: 'GSTIN (optional)',
                   maxLength: 15,
                   textCapitalization: TextCapitalization.characters,
-                  validator: _validateGstin,
+                  validator: validateGstin,
                 ),
                 16.0.h.sizeBoxFromHeight(),
                 CustomWidget.customTextFormField(

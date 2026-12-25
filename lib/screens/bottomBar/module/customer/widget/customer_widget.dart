@@ -4,6 +4,7 @@ import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/customer/model/customer_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:get/get.dart';
 
 class CustomerWidget extends StatelessWidget {
   final CustomerData customer;
@@ -20,14 +21,16 @@ class CustomerWidget extends StatelessWidget {
           ? 'No credit limit'
           : customer.creditLimit == 0
           ? 'No credit'
-          : 'Credit up to ${Money.short(customer.creditLimit!)}';
+          : 'Credit up to @amount'.trParams({
+            'amount': Money.short(customer.creditLimit!),
+          });
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.whiteColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(14.r),
         side: const BorderSide(color: AppColors.borderColor),
       ),
       clipBehavior: Clip.antiAlias,
@@ -49,7 +52,7 @@ class CustomerWidget extends StatelessWidget {
                     3.0.h.sizeBoxFromHeight(),
                     CustomWidget.text(
                       customer.phone ?? 'No phone number',
-                      fontSize: 13,
+                      fontSize: AppFontSize.small,
                       color: AppColors.mutedTextColor,
                     ),
                   ],
@@ -58,7 +61,7 @@ class CustomerWidget extends StatelessWidget {
               10.0.w.sizeBoxFromWidth(),
               CustomWidget.text(
                 _credit,
-                fontSize: 13,
+                fontSize: AppFontSize.small,
                 color: AppColors.mutedTextColor,
               ),
             ],

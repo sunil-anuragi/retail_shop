@@ -46,7 +46,9 @@ class _ShopViewState extends State<ShopView> {
     }
     catalog.removeUnFocusManager();
     await _userDetails.setCounterCode(code);
-    catalog.showSnack(msg: 'This device is now counter $code');
+    catalog.showSnack(
+      msg: 'This device is now counter @code'.trParams({'code': code}),
+    );
   }
 
   String _capital(String v) =>
@@ -55,7 +57,7 @@ class _ShopViewState extends State<ShopView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Shop and counter'),
+      appBar: const CustomAppBar(title: 'This counter'),
       body: Obx(() {
         final shop = catalog.shop;
         final settings = catalog.settings;
@@ -69,7 +71,7 @@ class _ShopViewState extends State<ShopView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomWidget.sectionTitle('This counter'),
+                    CustomWidget.sectionTitle('Counter'),
                     Row(
                       children: [
                         Expanded(
@@ -129,8 +131,8 @@ class _ShopViewState extends State<ShopView> {
                     ),
                     8.0.h.sizeBoxFromHeight(),
                     CustomWidget.text(
-                      'These come from the shop settings on the web.',
-                      fontSize: 13,
+                      'The owner can change these in Shop settings.',
+                      fontSize: AppFontSize.small,
                       color: AppColors.mutedTextColor,
                     ),
                     const Divider(height: 40),

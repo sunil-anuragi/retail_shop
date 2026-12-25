@@ -13,8 +13,7 @@ typedef ReceiptAction =
 
 /// Thermal-roll receipt (58 mm or 80 mm, from the shop settings) as a PDF.
 class ReceiptService {
-  static const String _fontPath =
-      'assets/fonts/Plus_Jakarta_Sans/PlusJakartaSans';
+  static const String _fontPath = 'assets/fonts/Inter/Inter';
 
   static Future<void> printReceipt(
     SaleData sale,

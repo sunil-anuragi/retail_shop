@@ -24,10 +24,16 @@ class CatalogController extends BaseController {
 
   List<ProductData> get products => reference.value.data.products;
   List<CategoryData> get categories => reference.value.data.categories;
+  List<UnitData> get units => reference.value.data.units;
+  List<TaxCategoryData> get taxCategories => reference.value.data.taxCategories;
   List<CustomerData> get customers => reference.value.data.customers;
   ShopSettings get settings => reference.value.data.settings;
   ShopData? get shop => reference.value.data.shop ?? _auth.authModel.value.shop;
   UserType get role => _auth.authModel.value.user?.userType ?? UserType.cashier;
+  bool get isOwner => role == UserType.owner;
+
+  /// Manager or owner: may see costs and change shop records.
+  bool get isManager => role != UserType.cashier;
   bool get hasData => reference.value.data.syncedAt != null;
 
   List<ProductData> get lowStock =>
@@ -85,25 +91,18 @@ class CatalogController extends BaseController {
 
   void clear() => reference.value = ApiStatus(data: ReferenceModel());
 
-  ProductData? productById(int id) =>
-      products.firstWhereOrNull((e) => e.id == id);
+  ProductData? productById(int id) => reference.value.data.productsById[id];
 
-  /// Barcode first, then SKU, the same order as `products/lookup`.
   ProductData? findByCode(String code) {
     final String c = code.trim().toLowerCase();
-    return products.firstWhereOrNull(
-          (e) => e.barcodes.any((b) => b.toLowerCase() == c),
-        ) ??
-        products.firstWhereOrNull((e) => e.sku.toLowerCase() == c);
+    return c.isEmpty ? null : reference.value.data.productsByCode[c];
   }
 
   List<ProductData> search(String query, {int? categoryId}) {
     final List<String> words = query.trim().toLowerCase().split(RegExp(r'\s+'));
     return products.where((e) {
       if (categoryId != null && e.categoryId != categoryId) return false;
-      final String text =
-          '${e.name} ${e.sku} ${e.barcodes.join(' ')}'.toLowerCase();
-      return words.every(text.contains);
+      return words.every(e.searchText.contains);
     }).toList();
   }
 

@@ -1,0 +1,75 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 2,
+   "shop_id": 1,
+   "supplier_id": 2,
+   "invoice_number": "INV-77",
+   "invoice_date": "2026-12-25T00:00:00.000000Z",
+   "subtotal": 60000,
+   "tax_amount": 7200,
+   "total_amount": 67200,
+   "paid_amount": 10000,
+   "payment_method": "bank_transfer",
+   "status": "posted",
+   "cancel_reason": null,
+   "created_at": "2026-12-25T16:35:13.000000Z",
+   "updated_at": "2026-12-25T16:35:13.000000Z",
+   "supplier": {
+    "id": 2,
+    "name": "Amul Fresh Dairy Depot"
+   }
+  },
+  {
+   "id": 1,
+   "shop_id": 1,
+   "supplier_id": 1,
+   "invoice_number": "INV-GFMCG-8910",
+   "invoice_date": "2026-12-22T00:00:00.000000Z",
+   "subtotal": 2450000,
+   "tax_amount": 294000,
+   "total_amount": 2744000,
+   "paid_amount": 1000000,
+   "payment_method": "bank_transfer",
+   "status": "posted",
+   "cancel_reason": null,
+   "created_at": "2026-12-25T16:35:09.000000Z",
+   "updated_at": "2026-12-25T16:35:09.000000Z",
+   "supplier": {
+    "id": 1,
+    "name": "Gujarat FMCG Wholesale Distributors"
+   }
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8123/api/v1/purchases?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8123/api/v1/purchases?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8123/api/v1/purchases?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8123/api/v1/purchases",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 2,
+ "total": 2
+}

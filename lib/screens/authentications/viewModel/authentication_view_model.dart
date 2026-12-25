@@ -41,7 +41,11 @@ class AuthenticationViewModel extends BaseController {
         'device_name': 'POS-COUNTER-${await userDetails.getCounterCode}',
       },
       onSuccess: (data) async {
-        authModel.value = AuthenticationModel.fromJson(data['response']);
+        final AuthenticationModel login = AuthenticationModel.fromJson(
+          data['response'],
+        );
+        await _forgetOtherShop(login.shop?.id);
+        authModel.value = login;
         await userDetails.saveUserDetails(authModel.value);
         passwordController.clear();
         loginStatus.value = ApiStatus(data: null);
@@ -55,6 +59,20 @@ class AuthenticationViewModel extends BaseController {
         );
       },
     );
+  }
+
+  /// After an expired session the next login can be for another shop, which
+  /// must not see the saved products and held bills of the last one.
+  Future<void> _forgetOtherShop(int? shopId) async {
+    int? savedShopId;
+    try {
+      savedShopId = (await userDetails.getSaveUserDetails).shop?.id;
+    } catch (_) {
+      // An unreadable session is replaced by this login.
+    }
+    if (savedShopId == null || savedShopId == shopId) return;
+    await userDetails.logoutUser();
+    Get.find<CatalogController>().clear();
   }
 
   /// API calling for the current user, in case the role or shop changed

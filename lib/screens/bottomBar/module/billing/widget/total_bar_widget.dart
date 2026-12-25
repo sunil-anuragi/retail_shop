@@ -2,67 +2,76 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:retail_shop/custom_widget.dart';
-import 'package:retail_shop/screens/bottomBar/module/billing/view/payment_view.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/viewModel/billing_view_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
 
-/// The amount to collect, always in view while billing.
+/// Below the products while some are on the bill: what they come to, and the
+/// one next step.
 class TotalBarWidget extends GetView<BillingViewModel> {
-  const TotalBarWidget({super.key});
+  final VoidCallback onNext;
+
+  /// Kept free for a button that stands into this bar from below.
+  final double bottomSpace;
+
+  const TotalBarWidget({super.key, required this.onNext, this.bottomSpace = 0});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.inkColor,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Obx(() {
-        final int count = controller.cart.length;
-        return Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CustomWidget.text(
-                    count == 1 ? '1 item' : '$count items',
-                    fontSize: 13,
-                    color: AppColors.inkMutedColor,
+    return Obx(() {
+      final int count = controller.cart.length;
+      if (count == 0) return const SizedBox.shrink();
+      return Material(
+        color: AppColors.inkColor,
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 10.h + bottomSpace),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: CustomWidget.text(
+                          Money.short(controller.totals.finalAmount),
+                          fontSize: AppFontSize.amount,
+                          height: 1.15,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.whiteColor,
+                          tabular: true,
+                        ),
+                      ),
+                      CustomWidget.text(
+                        count == 1
+                            ? '1 item'
+                            : '@count items'.trParams({'count': '$count'}),
+                        fontSize: AppFontSize.small,
+                        color: AppColors.inkMutedColor,
+                      ),
+                    ],
                   ),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: CustomWidget.text(
-                      Money.short(controller.totals.finalAmount),
-                      fontSize: 30,
-                      height: 1.15,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.whiteColor,
-                      tabular: true,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                12.0.w.sizeBoxFromWidth(),
+                CustomWidget.customButton(
+                  width: 170,
+                  height: 50,
+                  color: AppColors.turmericColor,
+                  textColor: AppColors.inkColor,
+                  btnText: 'Make bill',
+                  icon: Icons.receipt_long_rounded,
+                  callBack: () {
+                    controller.removeUnFocusManager();
+                    onNext();
+                  },
+                ),
+              ],
             ),
-            12.0.w.sizeBoxFromWidth(),
-            CustomWidget.customButton(
-              width: 170,
-              height: 52,
-              color: AppColors.turmericColor,
-              textColor: AppColors.inkColor,
-              btnText: 'Take payment',
-              callBack:
-                  count == 0
-                      ? null
-                      : () {
-                        controller.removeUnFocusManager();
-                        controller.startPayment();
-                        Get.toNamed(PaymentView.paymentView);
-                      },
-            ),
-          ],
-        );
-      }),
-    );
+          ),
+        ),
+      );
+    });
   }
 }

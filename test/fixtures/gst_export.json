@@ -1,0 +1,4 @@
+{
+ "filename": "gstr1_b2b_2026-12.csv",
+ "csv": "GSTIN,Customer,\"Invoice number\",\"Invoice date\",\"Invoice value\",\"Place of supply\",\"Taxable value\",CGST,SGST,IGST\n24ABCDE1234F1Z5,\"Rajesh Patel (Patel Provisions B2B)\",KR-A26-000002,25/12/2026,800.00,24,761.90,19.05,19.05,0.00\n24ABCDE1234F1Z5,\"Rajesh Patel (Patel Provisions B2B)\",KR-A26-000014,25/12/2026,275.00,24,245.54,14.73,14.73,0.00\n"
+}

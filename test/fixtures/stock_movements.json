@@ -1,0 +1,585 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 25,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "adjustment",
+   "quantity": "-2.000",
+   "unit_cost": 24000,
+   "reference_type": "ManualAdjustment",
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Broken in store",
+   "created_at": "2026-12-25T16:35:14.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 24,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "purchase",
+   "quantity": "2.500",
+   "unit_cost": 24000,
+   "reference_type": "Purchase",
+   "reference_id": 2,
+   "user_id": 1,
+   "reason": "Purchase invoice INV-77",
+   "created_at": "2026-12-25T16:35:13.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 23,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "void_reversal",
+   "quantity": "1.000",
+   "unit_cost": 24000,
+   "reference_type": "Sale",
+   "reference_id": 5,
+   "user_id": 1,
+   "reason": "Void of invoice KR-A26-000015",
+   "created_at": "2026-12-25T16:35:12.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 22,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "sale",
+   "quantity": "-1.000",
+   "unit_cost": 24000,
+   "reference_type": "Sale",
+   "reference_id": 5,
+   "user_id": 1,
+   "reason": "Sale invoice KR-A26-000015",
+   "created_at": "2026-12-25T16:35:12.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 21,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "sale",
+   "quantity": "-1.000",
+   "unit_cost": 24000,
+   "reference_type": "Sale",
+   "reference_id": 4,
+   "user_id": 1,
+   "reason": "Sale invoice KR-A26-000014",
+   "created_at": "2026-12-25T16:35:11.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 20,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "sale",
+   "quantity": "-3.000",
+   "unit_cost": 24000,
+   "reference_type": "Sale",
+   "reference_id": 3,
+   "user_id": 1,
+   "reason": "Sale invoice KR-A26-000013",
+   "created_at": "2026-12-25T16:35:11.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 19,
+   "shop_id": 1,
+   "product_id": 19,
+   "type": "opening",
+   "quantity": "40.000",
+   "unit_cost": 4600,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 19,
+    "name": "Everest Pure Turmeric Powder (Haldi) 200g",
+    "sku": "SPI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 18,
+   "shop_id": 1,
+   "product_id": 18,
+   "type": "opening",
+   "quantity": "160.000",
+   "unit_cost": 3900,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 18,
+    "name": "Loose Sulphur-free Refined Sugar per kg",
+    "sku": "GRA-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 17,
+   "shop_id": 1,
+   "product_id": 17,
+   "type": "opening",
+   "quantity": "85.500",
+   "unit_cost": 13400,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 17,
+    "name": "Loose Toor Dal (Desi Unpolished) per kg",
+    "sku": "GRA-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 16,
+   "shop_id": 1,
+   "product_id": 16,
+   "type": "opening",
+   "quantity": "65.000",
+   "unit_cost": 2800,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 16,
+    "name": "Vim Lemon Dishwash Bar 300g with Tub",
+    "sku": "HOU-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 15,
+   "shop_id": 1,
+   "product_id": 15,
+   "type": "opening",
+   "quantity": "45.000",
+   "unit_cost": 12400,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 15,
+    "name": "Surf Excel Easy Wash Detergent Powder 1kg",
+    "sku": "HOU-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 14,
+   "shop_id": 1,
+   "product_id": 14,
+   "type": "opening",
+   "quantity": "50.000",
+   "unit_cost": 9500,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 14,
+    "name": "Colgate Strong Teeth Dental Cream Toothpaste 200g",
+    "sku": "PER-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 13,
+   "shop_id": 1,
+   "product_id": 13,
+   "type": "opening",
+   "quantity": "70.000",
+   "unit_cost": 4400,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 13,
+    "name": "Dettol Original Germ Protection Bathing Soap 125g",
+    "sku": "PER-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 12,
+   "shop_id": 1,
+   "product_id": 12,
+   "type": "opening",
+   "quantity": "35.000",
+   "unit_cost": 24800,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 12,
+    "name": "Brooke Bond Red Label Strong Blend Tea 500g",
+    "sku": "BEV-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 11,
+   "shop_id": 1,
+   "product_id": 11,
+   "type": "opening",
+   "quantity": "40.000",
+   "unit_cost": 3600,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 11,
+    "name": "Coca-Cola Original Taste 750ml Bottle",
+    "sku": "BEV-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 10,
+   "shop_id": 1,
+   "product_id": 10,
+   "type": "opening",
+   "quantity": "80.000",
+   "unit_cost": 3200,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 10,
+    "name": "Britannia Good Day Butter Cookies 200g",
+    "sku": "SNK-003"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 9,
+   "shop_id": 1,
+   "product_id": 9,
+   "type": "opening",
+   "quantity": "150.000",
+   "unit_cost": 2400,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 9,
+    "name": "Parle-G Gold Glucose Biscuits 250g",
+    "sku": "SNK-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 8,
+   "shop_id": 1,
+   "product_id": 8,
+   "type": "opening",
+   "quantity": "90.000",
+   "unit_cost": 5000,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 8,
+    "name": "Maggi 2-Minute Masala Instant Noodles 280g (4-Pack)",
+    "sku": "SNK-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 7,
+   "shop_id": 1,
+   "product_id": 7,
+   "type": "opening",
+   "quantity": "60.000",
+   "unit_cost": 12600,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 7,
+    "name": "Fortune Sunlite Refined Sunflower Oil 1L Pouch",
+    "sku": "GRO-004"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 6,
+   "shop_id": 1,
+   "product_id": 6,
+   "type": "opening",
+   "quantity": "50.000",
+   "unit_cost": 10200,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 6,
+    "name": "India Gate Basmati Rice Rozzana 1kg",
+    "sku": "GRO-003"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 5,
+   "shop_id": 1,
+   "product_id": 5,
+   "type": "opening",
+   "quantity": "35.000",
+   "unit_cost": 23000,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 5,
+    "name": "Aashirvaad Shudh Chakki Whole Wheat Atta 5kg",
+    "sku": "GRO-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "product_id": 4,
+   "type": "opening",
+   "quantity": "120.000",
+   "unit_cost": 2200,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 4,
+    "name": "Tata Salt Vacuum Evaporated 1kg",
+    "sku": "GRO-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "product_id": 3,
+   "type": "opening",
+   "quantity": "30.000",
+   "unit_cost": 12000,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 3,
+    "name": "Amul Cheese Slices 200g (10 Slices)",
+    "sku": "DAI-003"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "product_id": 2,
+   "type": "opening",
+   "quantity": "60.000",
+   "unit_cost": 6400,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 2,
+    "name": "Amul Taaza Homogenised Toned Milk 1L",
+    "sku": "DAI-002"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 1,
+   "shop_id": 1,
+   "product_id": 1,
+   "type": "opening",
+   "quantity": "45.000",
+   "unit_cost": 24000,
+   "reference_type": null,
+   "reference_id": null,
+   "user_id": 1,
+   "reason": "Initial stock intake on POS setup",
+   "created_at": "2026-12-10T16:35:09.000000Z",
+   "product": {
+    "id": 1,
+    "name": "Amul Butter 500g",
+    "sku": "DAI-001"
+   },
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8123/api/v1/stock/movements?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8123/api/v1/stock/movements?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8123/api/v1/stock/movements?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8123/api/v1/stock/movements",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 25,
+ "total": 25
+}

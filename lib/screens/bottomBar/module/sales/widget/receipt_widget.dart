@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/authentications/model/authentication_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/sales/model/sale_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:get/get.dart';
+import 'package:retail_shop/util/show_date.dart';
 
 /// The bill as the paper slip the customer gets, torn edge included.
 class ReceiptWidget extends StatelessWidget {
@@ -28,21 +29,21 @@ class ReceiptWidget extends StatelessWidget {
           children: [
             CustomWidget.text(
               shop?.name ?? '',
-              fontSize: 17,
+              fontSize: AppFontSize.title,
               fontWeight: FontWeight.w800,
               textAlign: TextAlign.center,
             ),
             if (shop?.address != null)
               CustomWidget.text(
                 shop!.address!,
-                fontSize: 12,
+                fontSize: AppFontSize.small,
                 color: AppColors.mutedTextColor,
                 textAlign: TextAlign.center,
               ),
             if (shop?.gstin != null)
               CustomWidget.text(
                 'GSTIN ${shop!.gstin}',
-                fontSize: 12,
+                fontSize: AppFontSize.small,
                 color: AppColors.mutedTextColor,
                 textAlign: TextAlign.center,
               ),
@@ -55,7 +56,7 @@ class ReceiptWidget extends StatelessWidget {
             if (sale.createdAt != null)
               CustomWidget.amountRow(
                 'Date',
-                DateFormat('dd MMM yyyy, hh:mm a').format(sale.createdAt!),
+                showDate('dd MMM yyyy, hh:mm a', sale.createdAt!),
               ),
             CustomWidget.amountRow('Customer', sale.customerName),
             if (sale.cashierName != null)
@@ -87,13 +88,13 @@ class ReceiptWidget extends StatelessWidget {
                 Expanded(
                   child: CustomWidget.text(
                     'Total',
-                    fontSize: 18,
+                    fontSize: AppFontSize.title,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 CustomWidget.text(
                   Money.format(sale.finalAmount),
-                  fontSize: 24,
+                  fontSize: AppFontSize.heading,
                   fontWeight: FontWeight.w800,
                   tabular: true,
                 ),
@@ -102,7 +103,7 @@ class ReceiptWidget extends StatelessWidget {
             6.0.h.sizeBoxFromHeight(),
             for (final SaleTenderData t in sale.tenders)
               CustomWidget.amountRow(
-                'Paid by ${t.method.label}',
+                'Paid by @method'.trParams({'method': t.method.label.tr}),
                 Money.format(t.amount),
               ),
           ],
@@ -126,8 +127,13 @@ class ReceiptWidget extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
                 CustomWidget.text(
-                  '${Quantity.format(item.quantityMilli)} ${item.unitCode} at ${Money.format(item.unitPrice)}, GST ${Quantity.format((item.taxRate * 1000).round())}%',
-                  fontSize: 12,
+                  '@quantity at @amount, GST @percent%'.trParams({
+                    'quantity':
+                        '${Quantity.format(item.quantityMilli)} ${item.unitCode}',
+                    'amount': Money.format(item.unitPrice),
+                    'percent': Quantity.format((item.taxRate * 1000).round()),
+                  }),
+                  fontSize: AppFontSize.small,
                   color: AppColors.mutedTextColor,
                 ),
               ],

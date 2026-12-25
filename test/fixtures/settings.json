@@ -1,0 +1,27 @@
+{
+ "shop": {
+  "id": 1,
+  "name": "Apna Kirana & Supermarket",
+  "legal_name": "Apna Kirana Private Limited",
+  "gstin": "24AAAAA0000A1Z5",
+  "state_code": "24",
+  "phone": "+91 98765 43210",
+  "email": "ratailshop@yopmail.com",
+  "address": "Shop 12-14, City Commercial Complex, Near Station Road, Ahmedabad, Gujarat 380001",
+  "logo_path": null,
+  "created_at": "2026-12-25T16:35:09.000000Z",
+  "updated_at": "2026-12-25T16:35:09.000000Z"
+ },
+ "settings": {
+  "gst_scheme": "regular",
+  "price_mode": "inclusive",
+  "invoice_prefix": "KR",
+  "discount_limit_cashier_pct": "5",
+  "discount_limit_manager_pct": "20",
+  "round_off_enabled": "true",
+  "receipt_header": "Apna Kirana & Supermarket\nTax Invoice / Cash Memo",
+  "receipt_footer": "Thank you for shopping with us!\nExchange within 7 days with bill.",
+  "thermal_printer_width": "80mm",
+  "allow_negative_stock": "false"
+ }
+}

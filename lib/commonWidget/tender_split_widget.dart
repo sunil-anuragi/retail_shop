@@ -24,7 +24,7 @@ class TenderSplitWidget extends StatelessWidget {
                 Icon(t.icon, size: 20.r, color: AppColors.primaryColor),
                 10.0.w.sizeBoxFromWidth(),
                 SizedBox(
-                  width: 56.w,
+                  width: 60.w,
                   child: CustomWidget.text(
                     t.label,
                     fontWeight: FontWeight.w500,
@@ -46,7 +46,7 @@ class TenderSplitWidget extends StatelessWidget {
                 ),
                 12.0.w.sizeBoxFromWidth(),
                 SizedBox(
-                  width: 92.w,
+                  width: 104.w,
                   child: CustomWidget.text(
                     Money.short(summary.tenders[t] ?? 0),
                     fontWeight: FontWeight.w600,

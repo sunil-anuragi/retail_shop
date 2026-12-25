@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:retail_shop/commonWidget/custom_app_bar.dart';
 import 'package:retail_shop/controllers/catalog_controller.dart';
 import 'package:retail_shop/controllers/sync_controller.dart';
@@ -10,6 +9,7 @@ import 'package:retail_shop/screens/drawer/sync/model/pending_sale_model.dart';
 import 'package:retail_shop/screens/drawer/sync/model/sync_status_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:retail_shop/util/show_date.dart';
 
 class SyncView extends StatefulWidget {
   static const syncView = '/syncView';
@@ -39,7 +39,12 @@ class _SyncViewState extends State<SyncView> {
     }
     final int sent = await controller.flush(retryRefused: true);
     if (sent > 0) {
-      controller.showSnack(msg: sent == 1 ? '1 bill sent' : '$sent bills sent');
+      controller.showSnack(
+        msg:
+            sent == 1
+                ? '1 bill sent'
+                : '@count bills sent'.trParams({'count': '$sent'}),
+      );
       await catalog.refreshReference();
     }
     await controller.getServerStatus();
@@ -49,7 +54,8 @@ class _SyncViewState extends State<SyncView> {
     final bool ok = await CustomWidget.confirmDialog(
       title: 'Delete this bill?',
       message:
-          '${Money.format(sale.finalAmount)} was collected for it. Once deleted, the bill never reaches the shop records.',
+          '@amount was collected for it. Once deleted, the bill never reaches the shop records.'
+              .trParams({'amount': Money.format(sale.finalAmount)}),
       confirmText: 'Delete bill',
       isDestructive: true,
     );
@@ -87,9 +93,10 @@ class _SyncViewState extends State<SyncView> {
               'Last updated',
               catalog.reference.value.data.syncedAt == null
                   ? 'Never'
-                  : DateFormat(
+                  : showDate(
                     'dd MMM, hh:mm a',
-                  ).format(catalog.reference.value.data.syncedAt!.toLocal()),
+                    catalog.reference.value.data.syncedAt!.toLocal(),
+                  ),
             ),
             CustomWidget.amountRow('Products', '${catalog.products.length}'),
             10.0.h.sizeBoxFromHeight(),
@@ -134,15 +141,18 @@ class _SyncViewState extends State<SyncView> {
                   fontWeight: FontWeight.w600,
                 ),
                 CustomWidget.text(
-                  '${sale.items.length} items, ${DateFormat('dd MMM, hh:mm a').format(sale.createdAt)}',
-                  fontSize: 13,
+                  '@count items, @time'.trParams({
+                    'count': '${sale.items.length}',
+                    'time': showDate('dd MMM, hh:mm a', sale.createdAt),
+                  }),
+                  fontSize: AppFontSize.small,
                   color: AppColors.mutedTextColor,
                 ),
                 if (sale.error != null) ...[
                   4.0.h.sizeBoxFromHeight(),
                   CustomWidget.text(
-                    'Refused: ${sale.error}',
-                    fontSize: 13,
+                    'Refused: @reason'.trParams({'reason': '${sale.error}'.tr}),
+                    fontSize: AppFontSize.small,
                     color: AppColors.dangerColor,
                   ),
                 ],
@@ -158,7 +168,7 @@ class _SyncViewState extends State<SyncView> {
           // Only a refused bill can be deleted; a waiting one will still go.
           if (sale.error != null)
             IconButton(
-              tooltip: 'Delete bill',
+              tooltip: 'Delete bill'.tr,
               icon: const Icon(
                 Icons.delete_outline_rounded,
                 color: AppColors.dangerColor,
@@ -194,11 +204,14 @@ class _SyncViewState extends State<SyncView> {
         for (final SyncBatchData b in status.data.recentBatches)
           CustomWidget.amountRow(
             b.createdAt == null
-                ? 'Batch ${b.id}'
-                : DateFormat('dd MMM, hh:mm a').format(b.createdAt!),
+                ? 'Batch @number'.trParams({'number': '${b.id}'})
+                : showDate('dd MMM, hh:mm a', b.createdAt!),
             b.rejectedItems > 0
-                ? '${b.createdItems} received, ${b.rejectedItems} refused'
-                : '${b.createdItems} received',
+                ? '@count received, @refused refused'.trParams({
+                  'count': '${b.createdItems}',
+                  'refused': '${b.rejectedItems}',
+                })
+                : '@count received'.trParams({'count': '${b.createdItems}'}),
           ),
       ],
     );

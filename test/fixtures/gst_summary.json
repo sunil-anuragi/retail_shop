@@ -1,0 +1,112 @@
+{
+ "totals": {
+  "taxable_amount": 207147,
+  "cgst_amount": 9577,
+  "sgst_amount": 9576,
+  "igst_amount": 0,
+  "final_amount": 226300
+ },
+ "rates": [
+  {
+   "rate": "12.00",
+   "taxable_amount": 128126,
+   "cgst_amount": 7687,
+   "sgst_amount": 7686,
+   "igst_amount": 0
+  },
+  {
+   "rate": "0.00",
+   "taxable_amount": 2800,
+   "cgst_amount": 0,
+   "sgst_amount": 0,
+   "igst_amount": 0
+  },
+  {
+   "rate": "5.00",
+   "taxable_amount": 76190,
+   "cgst_amount": 1905,
+   "sgst_amount": 1905,
+   "igst_amount": 0
+  }
+ ],
+ "hsn": [
+  {
+   "hsn": "0402",
+   "description": "Amul Butter 500g",
+   "total_quantity": 5,
+   "taxable_amount": 122769,
+   "cgst_amount": 7366,
+   "sgst_amount": 7365,
+   "igst_amount": 0,
+   "total_amount": 137500
+  },
+  {
+   "hsn": "1902",
+   "description": "Maggi 2-Minute Masala Instant Noodles 280g (4-Pack)",
+   "total_quantity": 1,
+   "taxable_amount": 5357,
+   "cgst_amount": 321,
+   "sgst_amount": 321,
+   "igst_amount": 0,
+   "total_amount": 6000
+  },
+  {
+   "hsn": "2501",
+   "description": "Tata Salt Vacuum Evaporated 1kg",
+   "total_quantity": 1,
+   "taxable_amount": 2800,
+   "cgst_amount": 0,
+   "sgst_amount": 0,
+   "igst_amount": 0,
+   "total_amount": 2800
+  },
+  {
+   "hsn": "1101",
+   "description": "Aashirvaad Shudh Chakki Whole Wheat Atta 5kg",
+   "total_quantity": 2,
+   "taxable_amount": 49245,
+   "cgst_amount": 1231,
+   "sgst_amount": 1231,
+   "igst_amount": 0,
+   "total_amount": 51707
+  },
+  {
+   "hsn": "1512",
+   "description": "Fortune Sunlite Refined Sunflower Oil 1L Pouch",
+   "total_quantity": 2,
+   "taxable_amount": 26945,
+   "cgst_amount": 674,
+   "sgst_amount": 674,
+   "igst_amount": 0,
+   "total_amount": 28293
+  }
+ ],
+ "b2b": [
+  {
+   "invoice_number": "KR-A26-000002",
+   "business_date": "25/12/2026",
+   "customer_name": "Rajesh Patel (Patel Provisions B2B)",
+   "customer_gstin": "24ABCDE1234F1Z5",
+   "place_of_supply": "24",
+   "taxable_amount": 76190,
+   "cgst_amount": 1905,
+   "sgst_amount": 1905,
+   "igst_amount": 0,
+   "final_amount": 80000
+  },
+  {
+   "invoice_number": "KR-A26-000014",
+   "business_date": "25/12/2026",
+   "customer_name": "Rajesh Patel (Patel Provisions B2B)",
+   "customer_gstin": "24ABCDE1234F1Z5",
+   "place_of_supply": "24",
+   "taxable_amount": 24554,
+   "cgst_amount": 1473,
+   "sgst_amount": 1473,
+   "igst_amount": 0,
+   "final_amount": 27500
+  }
+ ],
+ "b2c_count": 2,
+ "b2c_amount": 118800
+}

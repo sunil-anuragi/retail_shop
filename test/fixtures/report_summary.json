@@ -1,0 +1,42 @@
+{
+ "from": "2026-12-25",
+ "to": "2026-12-25",
+ "bill_count": 4,
+ "gross_sales": 228300,
+ "discount": 2000,
+ "taxable": 207147,
+ "gst": 19153,
+ "net_sales": 226300,
+ "refunds": 27500,
+ "cost_of_goods": 198400,
+ "gross_profit": 8747,
+ "expenses": 92050,
+ "stock_value": 9629700,
+ "top_products": [
+  {
+   "name": "Amul Butter 500g",
+   "quantity": 5,
+   "amount": 137500
+  },
+  {
+   "name": "Aashirvaad Shudh Chakki Whole Wheat Atta 5kg",
+   "quantity": 2,
+   "amount": 51707
+  },
+  {
+   "name": "Fortune Sunlite Refined Sunflower Oil 1L Pouch",
+   "quantity": 2,
+   "amount": 28293
+  },
+  {
+   "name": "Maggi 2-Minute Masala Instant Noodles 280g (4-Pack)",
+   "quantity": 1,
+   "amount": 6000
+  },
+  {
+   "name": "Tata Salt Vacuum Evaporated 1kg",
+   "quantity": 1,
+   "amount": 2800
+  }
+ ]
+}

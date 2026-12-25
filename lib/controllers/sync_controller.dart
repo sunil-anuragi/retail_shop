@@ -13,7 +13,8 @@ import 'package:retail_shop/util/json_parse.dart';
 import 'package:retail_shop/util/logger.dart';
 import 'package:retail_shop/util/user_details.dart';
 
-enum _SendResult { sent, refused, noConnection }
+/// [later]: no connection, or the server is down for now. The bill keeps waiting.
+enum _SendResult { sent, refused, later }
 
 /// Bills made without a connection, and sending them once it is back.
 class SyncController extends BaseController {
@@ -90,7 +91,7 @@ class SyncController extends BaseController {
               .toList();
       for (final PendingSale sale in batch) {
         final _SendResult result = await _send(sale);
-        if (result == _SendResult.noConnection) break;
+        if (result == _SendResult.later) break;
         if (result == _SendResult.sent) {
           pending.remove(sale);
           sent++;
@@ -105,51 +106,32 @@ class SyncController extends BaseController {
     return sent;
   }
 
-  /// `sync/sales` drops bill discounts and answers 500 when it refuses a bill,
-  /// so discounted bills go to `sales`, and a failure there is asked again on
-  /// `sales` to learn the reason. The shared transaction id makes that safe.
-  /// Bills go one at a time so a refused one cannot hold back the rest.
+  /// Bills go one at a time, so a lost connection never leaves a whole batch in
+  /// doubt. The server skips a bill it already has.
   Future<_SendResult> _send(PendingSale sale) async {
-    if (sale.discountPercent == 0) {
-      final _SendResult result = await _sendToSync(sale);
-      if (result != _SendResult.refused) return result;
+    _SendResult result = _SendResult.later;
+    void refuse(String? reason) {
+      sale.error = reason ?? 'The server refused this bill.';
+      result = _SendResult.refused;
     }
-    return _sendToSales(sale);
-  }
 
-  Future<_SendResult> _sendToSync(PendingSale sale) async {
-    _SendResult result = _SendResult.noConnection;
     await apiService.postRequest(
       url: ApiUrl.syncSales,
       params: {
         'device_identifier': 'POS-COUNTER-${sale.counterCode}',
-        'sales': [sale.toSyncApi()],
+        'sales': [sale.toApi()],
       },
       onSuccess: (data) {
-        final String? status = data['response']['results'][0]['status'];
-        result =
-            status == 'created' || status == 'duplicate'
-                ? _SendResult.sent
-                : _SendResult.refused;
+        final Map answer = data['response']['results'][0];
+        if (['created', 'duplicate'].contains(answer['status'])) {
+          result = _SendResult.sent;
+        } else {
+          refuse(answer['error']);
+        }
       },
-      onError: (_) => result = _SendResult.refused,
+      onError: refuse,
       onNetworkError: () {},
-    );
-    return result;
-  }
-
-  Future<_SendResult> _sendToSales(PendingSale sale) async {
-    _SendResult result = _SendResult.noConnection;
-    await apiService.postRequest(
-      url: ApiUrl.sales,
-      params: sale.toSaleApi(),
-      header: {'Idempotency-Key': sale.clientTxnId},
-      onSuccess: (_) => result = _SendResult.sent,
-      onError: (msg) {
-        sale.error = msg;
-        result = _SendResult.refused;
-      },
-      onNetworkError: () {},
+      onUnavailable: () {},
     );
     return result;
   }

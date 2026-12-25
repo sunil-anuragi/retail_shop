@@ -3,135 +3,129 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:retail_shop/commonWidget/barcode_scanner_view.dart';
 import 'package:retail_shop/commonWidget/custom_app_bar.dart';
+import 'package:retail_shop/commonWidget/grid_row_widget.dart';
 import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/viewModel/billing_view_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/widget/cart_panel_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/widget/held_bills_widget.dart';
+import 'package:retail_shop/screens/bottomBar/module/billing/widget/payment_widget.dart';
+import 'package:retail_shop/screens/bottomBar/module/billing/widget/product_tile_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/widget/total_bar_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/product/model/product_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/product/widget/category_filter_widget.dart';
-import 'package:retail_shop/screens/bottomBar/module/product/widget/product_widget.dart';
+import 'package:retail_shop/screens/bottomBar/viewModel/bottom_bar_view_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 
 class BillingView extends GetView<BillingViewModel> {
   const BillingView({super.key});
 
-  Future<void> _scan() async {
-    final dynamic code = await Get.toNamed(
-      BarcodeScannerView.barcodeScannerView,
-    );
-    if (code is String) await controller.addByCode(code);
+  void _scan() {
+    controller.removeUnFocusManager();
+    final OnScan onScan = controller.addByCode;
+    Get.toNamed(BarcodeScannerView.barcodeScannerView, arguments: onScan);
   }
 
   @override
   Widget build(BuildContext context) {
     final bool isWide = context.isWideLayout;
+    return Obx(() => _screen(isWide));
+  }
+
+  Future<void> _clear() async {
+    final bool ok = await CustomWidget.confirmDialog(
+      title: 'Clear this bill?',
+      message: 'All items on the bill are removed.',
+      confirmText: 'Clear bill',
+      isDestructive: true,
+    );
+    if (ok) controller.clearBill();
+  }
+
+  Widget _screen(bool isWide) {
+    final bool isBillOpen = controller.isBillShown.value && !isWide;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'New bill',
-        isShowDrawer: true,
+        title: isBillOpen ? 'Bill' : 'New bill',
+        // On a phone the tabs are hidden here, to leave room for the bill.
+        onBack:
+            isWide
+                ? null
+                : isBillOpen
+                ? () => controller.isBillShown.value = false
+                : () => Get.find<BottomBarViewModel>().changeTab(
+                  BottomBarViewModel.home,
+                ),
         actions: [
-          Obx(
-            () =>
-                controller.heldBills.isEmpty
-                    ? const SizedBox.shrink()
-                    : TextButton.icon(
-                      onPressed:
-                          () =>
-                              CustomWidget.bottomSheet(const HeldBillsWidget()),
-                      icon: const Icon(Icons.pause_circle_outline_rounded),
-                      label: CustomWidget.text(
-                        '${controller.heldBills.length} on hold',
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primaryColor,
-                      ),
-                    ),
-          ),
+          if (controller.heldBills.isNotEmpty)
+            TextButton.icon(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.whiteColor,
+              ),
+              onPressed:
+                  () => CustomWidget.bottomSheet(const HeldBillsWidget()),
+              icon: const Icon(Icons.pause_circle_outline_rounded),
+              label: CustomWidget.text(
+                '@count on hold'.trParams({
+                  'count': '${controller.heldBills.length}',
+                }),
+                fontWeight: FontWeight.w600,
+                color: AppColors.whiteColor,
+              ),
+            ),
+          if (controller.cart.isNotEmpty) _menu(),
         ],
       ),
-      body: isWide ? _wide() : _phone(),
+      body:
+          isWide
+              ? _wide()
+              : isBillOpen
+              ? _bill()
+              : Column(
+                children: [
+                  Expanded(child: _products()),
+                  TotalBarWidget(
+                    onNext: () => controller.isBillShown.value = true,
+                  ),
+                ],
+              ),
     );
   }
+
+  Widget _menu() => PopupMenuButton<VoidCallback>(
+    tooltip: 'More'.tr,
+    onSelected: (action) => action(),
+    itemBuilder:
+        (_) => [
+          PopupMenuItem(
+            value: controller.holdBill,
+            child: CustomWidget.text('Hold bill'),
+          ),
+          PopupMenuItem(
+            value: _clear,
+            child: CustomWidget.text(
+              'Clear bill',
+              color: AppColors.dangerColor,
+            ),
+          ),
+        ],
+  );
+
+  Widget _bill() => const Column(
+    children: [Expanded(child: CartPanelWidget()), CompleteSaleWidget()],
+  );
 
   Widget _wide() {
     return Row(
       children: [
         Expanded(flex: 3, child: _products()),
         const VerticalDivider(width: 1),
-        const Expanded(
-          flex: 2,
-          child: ColoredBox(
-            color: AppColors.whiteColor,
-            child: Column(
-              children: [Expanded(child: CartPanelWidget()), TotalBarWidget()],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _phone() {
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-          child: Obx(
-            () => SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<bool>(
-                showSelectedIcon: false,
-                style: SegmentedButton.styleFrom(
-                  backgroundColor: AppColors.whiteColor,
-                  selectedBackgroundColor: AppColors.primaryLightColor,
-                  side: const BorderSide(color: AppColors.borderColor),
-                  minimumSize: const Size(0, 48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                ),
-                segments: [
-                  _segment(false, 'Products'),
-                  _segment(
-                    true,
-                    controller.cart.isEmpty
-                        ? 'Bill'
-                        : 'Bill (${controller.cart.length})',
-                  ),
-                ],
-                selected: {controller.isBillShown.value},
-                onSelectionChanged: (v) {
-                  controller.removeUnFocusManager();
-                  controller.isBillShown.value = v.first;
-                },
-              ),
-            ),
-          ),
-        ),
         Expanded(
-          child: Obx(
-            () =>
-                controller.isBillShown.value
-                    ? const CartPanelWidget()
-                    : _products(),
-          ),
+          flex: 2,
+          child: ColoredBox(color: AppColors.whiteColor, child: _bill()),
         ),
-        const TotalBarWidget(),
       ],
     );
   }
-
-  ButtonSegment<bool> _segment(bool value, String label) => ButtonSegment(
-    value: value,
-    label: CustomWidget.text(
-      label,
-      fontWeight: FontWeight.w600,
-      color:
-          controller.isBillShown.value == value
-              ? AppColors.primaryColor
-              : AppColors.textColor,
-    ),
-  );
 
   Widget _products() {
     return Column(
@@ -151,13 +145,13 @@ class BillingView extends GetView<BillingViewModel> {
               suffixIcon:
                   controller.search.value.isEmpty
                       ? IconButton(
-                        tooltip: 'Scan barcode',
+                        tooltip: 'Scan barcode'.tr,
                         color: AppColors.primaryColor,
                         icon: const Icon(Icons.qr_code_scanner_rounded),
                         onPressed: _scan,
                       )
                       : IconButton(
-                        tooltip: 'Clear search',
+                        tooltip: 'Clear search'.tr,
                         icon: const Icon(Icons.close_rounded),
                         onPressed: controller.clearSearch,
                       ),
@@ -166,17 +160,21 @@ class BillingView extends GetView<BillingViewModel> {
         ),
         Obx(
           () => CategoryFilterWidget(
-            categories: controller.catalog.categories,
+            categories: controller.filters,
             selectedId: controller.categoryId.value,
             onSelected: (id) => controller.categoryId.value = id,
           ),
         ),
-        Expanded(child: Obx(_productList)),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (_, box) => Obx(() => _productList(box.maxWidth)),
+          ),
+        ),
       ],
     );
   }
 
-  Widget _productList() {
+  Widget _productList(double width) {
     final reference = controller.catalog.reference.value;
     if (!controller.catalog.hasData) {
       if (reference.isLoading) return CustomWidget.listShimmer();
@@ -188,14 +186,7 @@ class BillingView extends GetView<BillingViewModel> {
         callBack: controller.catalog.refreshReference,
       );
     }
-    final List<ProductData> products = controller.catalog.search(
-      controller.search.value,
-      categoryId: controller.categoryId.value,
-    );
-    // Read here so the quantities below follow the cart.
-    final Map<int, int> inCart = {
-      for (final item in controller.cart) item.productId: item.quantityMilli,
-    };
+    final List<ProductData> products = controller.shownProducts;
     if (products.isEmpty) {
       return CustomWidget.messageWidget(
         icon: Icons.search_off_rounded,
@@ -203,16 +194,17 @@ class BillingView extends GetView<BillingViewModel> {
         message: 'Try another name, or choose a different category.',
       );
     }
+    final int columns = gridColumns(width);
     return ListView.separated(
       padding: EdgeInsets.all(16.r),
-      itemCount: products.length,
-      separatorBuilder: (_, __) => 8.0.h.sizeBoxFromHeight(),
+      itemCount: GridRowWidget.rowCount(products.length, columns),
+      separatorBuilder: (_, __) => 10.0.h.sizeBoxFromHeight(),
       itemBuilder:
-          (_, i) => ProductWidget(
-            product: products[i],
-            isShowAdd: true,
-            inCartMilli: inCart[products[i].id] ?? 0,
-            onTap: () => controller.addProduct(products[i]),
+          (_, row) => GridRowWidget<ProductData>(
+            items: products,
+            columns: columns,
+            row: row,
+            itemBuilder: (p) => ProductTileWidget(product: p),
           ),
     );
   }

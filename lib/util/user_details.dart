@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:retail_shop/screens/authentications/model/authentication_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,6 +11,9 @@ class UserDetails {
   static const String _keyPendingSales = 'pending_sales';
   static const String _keyHeldBills = 'held_bills';
   static const String _keyCounter = 'counter_code';
+  static const String _keySoldCounts = 'sold_counts';
+  static const String _keyPhoto = 'photo_key';
+  static const String _keyLanguage = 'language';
 
   Future<void> saveUserDetails(AuthenticationModel authModel) async {
     final prefs = await SharedPreferences.getInstance();
@@ -29,10 +33,18 @@ class UserDetails {
     await prefs.remove(_keyUser);
     await prefs.remove(_keyReference);
     await prefs.remove(_keyHeldBills);
+    await prefs.remove(_keySoldCounts);
   }
 
-  Future<void> saveReference(Map<String, dynamic> json) =>
-      _write(_keyReference, json);
+  /// A large catalogue is encoded off the main thread so billing stays smooth.
+  Future<void> saveReference(Map<String, dynamic> json) async {
+    final dynamic products = json['products'];
+    final bool isLarge = products is List && products.length > 200;
+    await _writeText(
+      _keyReference,
+      isLarge ? await compute(jsonEncode, json) : jsonEncode(json),
+    );
+  }
 
   Future<Map<String, dynamic>?> get getReference async {
     final dynamic json = await _read(_keyReference);
@@ -55,6 +67,19 @@ class UserDetails {
     return json is List ? json : [];
   }
 
+  Future<void> saveSoldCounts(Map<int, int> counts) => _write(_keySoldCounts, {
+    for (final MapEntry<int, int> e in counts.entries) '${e.key}': e.value,
+  });
+
+  Future<Map<int, int>> get getSoldCounts async {
+    final dynamic json = await _read(_keySoldCounts);
+    if (json is! Map) return {};
+    return {
+      for (final MapEntry<dynamic, dynamic> e in json.entries)
+        int.parse('${e.key}'): e.value as int,
+    };
+  }
+
   Future<void> setCounterCode(String code) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyCounter, code);
@@ -65,9 +90,35 @@ class UserDetails {
     return prefs.getString(_keyCounter) ?? 'A';
   }
 
-  Future<void> _write(String key, Object value) async {
+  /// The product a photo is being taken for, see `ProductPhotos`.
+  Future<void> savePhotoKey(String key) async {
     final prefs = await SharedPreferences.getInstance();
-    if (!await prefs.setString(key, jsonEncode(value))) {
+    await prefs.setString(_keyPhoto, key);
+  }
+
+  Future<String?> get getPhotoKey async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyPhoto);
+  }
+
+  /// Kept when logging out: it belongs to the device, not to the person.
+  Future<void> saveLanguage(String code) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyLanguage, code);
+  }
+
+  /// Null until someone has chosen a language.
+  Future<String?> get getLanguage async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyLanguage);
+  }
+
+  Future<void> _write(String key, Object value) =>
+      _writeText(key, jsonEncode(value));
+
+  Future<void> _writeText(String key, String text) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!await prefs.setString(key, text)) {
       throw Exception('Could not save to this device');
     }
   }
@@ -75,6 +126,7 @@ class UserDetails {
   Future<dynamic> _read(String key) async {
     final prefs = await SharedPreferences.getInstance();
     final String? text = prefs.getString(key);
-    return text == null ? null : jsonDecode(text);
+    if (text == null) return null;
+    return text.length > 200000 ? compute(jsonDecode, text) : jsonDecode(text);
   }
 }

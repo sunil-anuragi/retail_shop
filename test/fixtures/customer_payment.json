@@ -1,0 +1,32 @@
+{
+ "payment": {
+  "shop_id": 1,
+  "type": "customer_receipt",
+  "party_id": 2,
+  "shift_id": 2,
+  "amount": 5000,
+  "method": "cash",
+  "reference_note": null,
+  "notes": null,
+  "allocated_amount": 5000,
+  "updated_at": "2026-12-25T16:35:14.000000Z",
+  "created_at": "2026-12-25T16:35:14.000000Z",
+  "id": 2
+ },
+ "party": {
+  "id": 2,
+  "shop_id": 1,
+  "name": "Rajesh Patel (Patel Provisions B2B)",
+  "phone": "9825012345",
+  "address": "Shop 4, Sabarmati Wholesale Market, Ahmedabad, Gujarat",
+  "gstin": "24ABCDE1234F1Z5",
+  "state_code": "24",
+  "credit_limit": 5000000,
+  "opening_balance": 1250000,
+  "contact_consent": true,
+  "is_active": true,
+  "created_at": "2026-12-25T16:35:09.000000Z",
+  "updated_at": "2026-12-25T16:35:09.000000Z",
+  "current_balance": 1302500
+ }
+}

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/viewModel/billing_view_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:retail_shop/util/show_date.dart';
 
 class HeldBillsWidget extends GetView<BillingViewModel> {
   const HeldBillsWidget({super.key});
@@ -35,8 +35,11 @@ class HeldBillsWidget extends GetView<BillingViewModel> {
                       fontWeight: FontWeight.w600,
                     ),
                     subtitle: CustomWidget.text(
-                      '${bill.items.length} items, held at ${DateFormat('hh:mm a').format(bill.heldAt)}',
-                      fontSize: 13,
+                      '@count items, held at @time'.trParams({
+                        'count': '${bill.items.length}',
+                        'time': showDate('hh:mm a', bill.heldAt),
+                      }),
+                      fontSize: AppFontSize.small,
                       color: AppColors.mutedTextColor,
                     ),
                     trailing: Row(
@@ -48,7 +51,7 @@ class HeldBillsWidget extends GetView<BillingViewModel> {
                           tabular: true,
                         ),
                         IconButton(
-                          tooltip: 'Delete held bill',
+                          tooltip: 'Delete held bill'.tr,
                           icon: const Icon(
                             Icons.delete_outline_rounded,
                             color: AppColors.dangerColor,

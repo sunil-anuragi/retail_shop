@@ -35,19 +35,14 @@ class PendingSale {
     this.error,
   });
 
-  /// Body for `POST sales`.
-  Map<String, dynamic> toSaleApi() => {
-    ...toSyncApi(),
-    'counter_code': counterCode,
-    if (discountPercent > 0) 'discount_percentage': discountPercent,
-    if (discountReason.isNotEmpty) 'discount_reason': discountReason,
-  };
-
-  /// One entry of `sales` for `POST sync/sales`.
-  Map<String, dynamic> toSyncApi() => {
+  /// Body for `POST sales`, and one entry of `sales` for `POST sync/sales`.
+  Map<String, dynamic> toApi() => {
     'client_txn_id': clientTxnId,
     'client_created_at': createdAt.toUtc().toIso8601String(),
+    'counter_code': counterCode,
     if (customerId != null) 'customer_id': customerId,
+    if (discountPercent > 0) 'discount_percentage': discountPercent,
+    if (discountReason.isNotEmpty) 'discount_reason': discountReason,
     'items': items.map((e) => e.toApi()).toList(),
     'tenders': tenders.map((e) => e.toJson()).toList(),
   };

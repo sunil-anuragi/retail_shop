@@ -1,0 +1,99 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 5,
+   "shop_id": 1,
+   "customer_id": 2,
+   "type": "payment_receipt",
+   "amount": -5000,
+   "balance_after": 1302500,
+   "reference_type": "Payment",
+   "reference_id": 2,
+   "notes": "Receipt via cash",
+   "created_at": "2026-12-25T16:35:14.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "customer_id": 2,
+   "type": "sale_credit",
+   "amount": 27500,
+   "balance_after": 1307500,
+   "reference_type": "Sale",
+   "reference_id": 4,
+   "notes": "Sale #KR-A26-000014",
+   "created_at": "2026-12-25T16:35:11.000000Z"
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "customer_id": 2,
+   "type": "sale_credit",
+   "amount": 30000,
+   "balance_after": 1280000,
+   "reference_type": "Sale",
+   "reference_id": 2,
+   "notes": "Invoice #KR-A26-000002 on-account portion",
+   "created_at": "2026-12-25T11:00:00.000000Z"
+  },
+  {
+   "id": 1,
+   "shop_id": 1,
+   "customer_id": 2,
+   "type": "opening",
+   "amount": 1250000,
+   "balance_after": 1250000,
+   "reference_type": null,
+   "reference_id": null,
+   "notes": "Opening balance brought forward",
+   "created_at": "2026-11-25T16:35:09.000000Z"
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8123/api/v1/customers/2/ledger?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8123/api/v1/customers/2/ledger?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8123/api/v1/customers/2/ledger?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8123/api/v1/customers/2/ledger",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 4,
+ "total": 4,
+ "party": {
+  "id": 2,
+  "shop_id": 1,
+  "name": "Rajesh Patel (Patel Provisions B2B)",
+  "phone": "9825012345",
+  "address": "Shop 4, Sabarmati Wholesale Market, Ahmedabad, Gujarat",
+  "gstin": "24ABCDE1234F1Z5",
+  "state_code": "24",
+  "credit_limit": 5000000,
+  "opening_balance": 1250000,
+  "contact_consent": true,
+  "is_active": true,
+  "created_at": "2026-12-25T16:35:09.000000Z",
+  "updated_at": "2026-12-25T16:35:09.000000Z",
+  "current_balance": 1302500
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": 20,
+ "shop_id": 1,
+ "category_id": null,
+ "unit_id": 1,
+ "tax_category_id": 3,
+ "name": "New soap",
+ "sku": "NEW-1",
+ "hsn_sac": null,
+ "selling_price": 5000,
+ "purchase_cost": 3000,
+ "last_purchase_cost": null,
+ "reorder_level": "2.000",
+ "is_active": true,
+ "created_at": "2026-12-25T16:35:16.000000Z",
+ "updated_at": "2026-12-25T16:35:16.000000Z",
+ "tax_category": {
+  "id": 3,
+  "shop_id": 1,
+  "name": "GST 12% (Packaged Foods/Dairy)",
+  "rate": "12.00",
+  "hsn_sac": "0402",
+  "created_at": "2026-12-25T16:35:09.000000Z",
+  "updated_at": "2026-12-25T16:35:09.000000Z"
+ },
+ "unit": {
+  "id": 1,
+  "shop_id": 1,
+  "name": "Pieces",
+  "code": "pcs",
+  "allow_fractional": false,
+  "created_at": "2026-12-25T16:35:09.000000Z",
+  "updated_at": "2026-12-25T16:35:09.000000Z"
+ },
+ "stock_balance": {
+  "id": 20,
+  "shop_id": 1,
+  "product_id": 20,
+  "quantity": "7.000",
+  "created_at": "2026-12-25T16:35:16.000000Z",
+  "updated_at": "2026-12-25T16:35:17.000000Z"
+ },
+ "barcodes": [
+  {
+   "id": 20,
+   "shop_id": 1,
+   "product_id": 20,
+   "barcode": "111",
+   "created_at": "2026-12-25T16:35:16.000000Z",
+   "updated_at": "2026-12-25T16:35:16.000000Z"
+  }
+ ]
+}

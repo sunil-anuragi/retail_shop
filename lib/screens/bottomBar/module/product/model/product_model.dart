@@ -24,12 +24,18 @@ class ProductModel {
 class ProductData {
   int id;
   int? categoryId;
+  int? unitId;
+  int? taxCategoryId;
   String name;
   String sku;
   String? hsnSac;
 
   /// Paise.
   int sellingPrice;
+
+  /// Paise. Null for a cashier: the server does not send it.
+  int? purchaseCost;
+  bool isActive;
   int reorderLevelMilli;
   double taxRate;
   String? taxName;
@@ -42,6 +48,10 @@ class ProductData {
     required this.id,
     required this.name,
     this.categoryId,
+    this.unitId,
+    this.taxCategoryId,
+    this.purchaseCost,
+    this.isActive = true,
     this.sku = '',
     this.hsnSac,
     this.sellingPrice = 0,
@@ -54,6 +64,10 @@ class ProductData {
     this.barcodes = const [],
   });
 
+  /// Built once: billing filters the whole catalogue on every key press.
+  late final String searchText =
+      '$name $sku ${barcodes.join(' ')}'.toLowerCase();
+
   /// Same test as `Product::isLowStock()` on the server.
   bool get isLowStock => stockMilli <= reorderLevelMilli;
   bool get isOutOfStock => stockMilli <= 0;
@@ -65,21 +79,23 @@ class ProductData {
     return ProductData(
       id: parseInt(json['id'])!,
       categoryId: parseInt(json['category_id']),
+      unitId: parseInt(json['unit_id']),
+      taxCategoryId: parseInt(json['tax_category_id']),
+      purchaseCost: parseInt(json['purchase_cost']),
+      isActive: json['is_active'] != false,
       name: '${json['name'] ?? ''}',
       sku: '${json['sku'] ?? ''}',
       hsnSac: json['hsn_sac'],
       sellingPrice: parseInt(json['selling_price']) ?? 0,
-      reorderLevelMilli: _milli(json['reorder_level']),
+      reorderLevelMilli: parseMilli(json['reorder_level']),
       taxRate: tax is Map ? parseDouble(tax['rate']) ?? 0 : 0,
       taxName: tax is Map ? tax['name'] : null,
       unitCode: unit is Map ? '${unit['code'] ?? 'pcs'}' : 'pcs',
       allowFractional: unit is Map && unit['allow_fractional'] == true,
-      stockMilli: stock is Map ? _milli(stock['quantity']) : 0,
+      stockMilli: stock is Map ? parseMilli(stock['quantity']) : 0,
       barcodes: parseList(json['barcodes'], (e) => '${e['barcode']}'),
     );
   }
-
-  static int _milli(dynamic v) => ((parseDouble(v) ?? 0) * 1000).round();
 }
 
 class CategoryData {
@@ -90,4 +106,28 @@ class CategoryData {
 
   factory CategoryData.fromJson(Map<String, dynamic> json) =>
       CategoryData(id: parseInt(json['id'])!, name: '${json['name'] ?? ''}');
+}
+
+class UnitData {
+  int id;
+  String name;
+  String code;
+
+  UnitData({required this.id, required this.name, required this.code});
+
+  factory UnitData.fromJson(Map<String, dynamic> json) => UnitData(
+    id: parseInt(json['id'])!,
+    name: '${json['name'] ?? ''}',
+    code: '${json['code'] ?? ''}',
+  );
+}
+
+class TaxCategoryData {
+  int id;
+  String name;
+
+  TaxCategoryData({required this.id, required this.name});
+
+  factory TaxCategoryData.fromJson(Map<String, dynamic> json) =>
+      TaxCategoryData(id: parseInt(json['id'])!, name: '${json['name'] ?? ''}');
 }

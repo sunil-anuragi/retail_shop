@@ -18,86 +18,104 @@ class CartItemWidget extends GetView<BillingViewModel> {
     // Under 1 kg, minus takes the item off the bill.
     final bool willRemove = item.quantityMilli <= 1000;
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10.h),
+      padding: EdgeInsets.symmetric(vertical: 8.h),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: AppColors.borderColor)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: CustomWidget.text(
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomWidget.text(
                   item.name,
                   fontWeight: FontWeight.w600,
-                  maxLine: 2,
+                  // The pack size is at the end of the name.
+                  maxLine: 3,
                 ),
-              ),
-              10.0.w.sizeBoxFromWidth(),
-              CustomWidget.text(
-                Money.format(item.amount),
-                fontWeight: FontWeight.w700,
-                tabular: true,
-              ),
-            ],
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: CustomWidget.text(
-                  '${Money.format(item.unitPrice)} per ${item.unitCode}',
-                  fontSize: 13,
-                  color: AppColors.mutedTextColor,
-                  maxLine: 1,
-                ),
-              ),
-              IconButton(
-                tooltip: willRemove ? 'Remove item' : 'One less',
-                icon: Icon(
-                  willRemove
-                      ? Icons.delete_outline_rounded
-                      : Icons.remove_rounded,
-                  color:
-                      willRemove
-                          ? AppColors.dangerColor
-                          : AppColors.primaryColor,
-                ),
-                onPressed:
-                    () => controller.setQuantity(
-                      item,
-                      willRemove ? 0 : item.quantityMilli - 1000,
+                2.0.h.sizeBoxFromHeight(),
+                Wrap(
+                  spacing: 8.w,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    CustomWidget.text(
+                      Money.format(item.amount),
+                      fontWeight: FontWeight.w700,
+                      tabular: true,
                     ),
-              ),
-              InkWell(
-                borderRadius: BorderRadius.circular(8.r),
-                onTap: () => CustomWidget.bottomSheet(_QuantityForm(item)),
-                child: Container(
-                  constraints: const BoxConstraints(
-                    minWidth: 52,
-                    minHeight: 44,
+                    CustomWidget.text(
+                      '@amount per @unit'.trParams({
+                        'amount': Money.short(item.unitPrice),
+                        'unit': item.unitCode,
+                      }),
+                      fontSize: AppFontSize.small,
+                      color: AppColors.mutedTextColor,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          10.0.w.sizeBoxFromWidth(),
+          Material(
+            color: AppColors.whiteColor,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              side: const BorderSide(color: AppColors.borderColor),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: (willRemove ? 'Remove item' : 'One less').tr,
+                  icon: Icon(
+                    willRemove
+                        ? Icons.delete_outline_rounded
+                        : Icons.remove_rounded,
+                    color:
+                        willRemove
+                            ? AppColors.dangerColor
+                            : AppColors.primaryColor,
                   ),
-                  alignment: Alignment.center,
-                  child: CustomWidget.text(
-                    Quantity.format(item.quantityMilli),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    tabular: true,
+                  onPressed:
+                      () => controller.setQuantity(
+                        item,
+                        willRemove ? 0 : item.quantityMilli - 1000,
+                      ),
+                ),
+                InkWell(
+                  borderRadius: BorderRadius.circular(8.r),
+                  onTap: () => CustomWidget.bottomSheet(QuantitySheet(item)),
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 44,
+                    ),
+                    alignment: Alignment.center,
+                    child: CustomWidget.text(
+                      Quantity.format(item.quantityMilli),
+                      fontSize: AppFontSize.body,
+                      fontWeight: FontWeight.w700,
+                      tabular: true,
+                    ),
                   ),
                 ),
-              ),
-              IconButton(
-                tooltip: 'One more',
-                icon: const Icon(
-                  Icons.add_rounded,
-                  color: AppColors.primaryColor,
+                IconButton(
+                  tooltip: 'One more'.tr,
+                  icon: const Icon(
+                    Icons.add_rounded,
+                    color: AppColors.primaryColor,
+                  ),
+                  onPressed:
+                      () => controller.setQuantity(
+                        item,
+                        item.quantityMilli + 1000,
+                      ),
                 ),
-                onPressed:
-                    () =>
-                        controller.setQuantity(item, item.quantityMilli + 1000),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -105,16 +123,17 @@ class CartItemWidget extends GetView<BillingViewModel> {
   }
 }
 
-class _QuantityForm extends StatefulWidget {
+/// Types a quantity, such as 0.350 kg of loose items.
+class QuantitySheet extends StatefulWidget {
   final CartItem item;
 
-  const _QuantityForm(this.item);
+  const QuantitySheet(this.item, {super.key});
 
   @override
-  State<_QuantityForm> createState() => _QuantityFormState();
+  State<QuantitySheet> createState() => _QuantitySheetState();
 }
 
-class _QuantityFormState extends State<_QuantityForm> {
+class _QuantitySheetState extends State<QuantitySheet> {
   late final TextEditingController _text = TextEditingController(
       text: Quantity.format(widget.item.quantityMilli),
     )
@@ -150,7 +169,9 @@ class _QuantityFormState extends State<_QuantityForm> {
           key: const Key('quantity_field'),
           controller: _text,
           autofocus: true,
-          labelText: 'Quantity in ${widget.item.unitCode}',
+          labelText: 'Quantity in @unit'.trParams({
+            'unit': widget.item.unitCode,
+          }),
           textInputType: TextInputType.numberWithOptions(
             decimal: widget.item.allowFractional,
           ),

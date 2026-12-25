@@ -32,10 +32,14 @@ class PendingBannerWidget extends GetView<SyncController> {
                 Expanded(
                   child: CustomWidget.text(
                     controller.refusedCount > 0
-                        ? '${controller.refusedCount} bills need attention'
+                        ? '@count bills need attention'.trParams({
+                          'count': '${controller.refusedCount}',
+                        })
                         : count == 1
                         ? '1 bill is waiting to be sent'
-                        : '$count bills are waiting to be sent',
+                        : '@count bills are waiting to be sent'.trParams({
+                          'count': '$count',
+                        }),
                     fontWeight: FontWeight.w600,
                     color: AppColors.pendingColor,
                   ),

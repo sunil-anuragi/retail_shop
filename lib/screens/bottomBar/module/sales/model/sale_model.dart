@@ -42,6 +42,9 @@ class SaleData {
   int finalAmount;
   String? status;
   DateTime? createdAt;
+
+  /// Day the bill counts for in the reports.
+  DateTime? businessDate;
   List<SaleItemData> items;
   List<SaleTenderData> tenders;
   CustomerData? customer;
@@ -63,6 +66,7 @@ class SaleData {
     this.finalAmount = 0,
     this.status,
     this.createdAt,
+    this.businessDate,
     this.items = const [],
     this.tenders = const [],
     this.customer,
@@ -73,6 +77,20 @@ class SaleData {
   bool get isVoided => status == 'voided';
   bool get isPendingSync => invoiceNumber == null;
   int get totalTax => cgstAmount + sgstAmount + igstAmount;
+
+  /// Before returns and shop expenses. Null for a void bill, and for cashiers,
+  /// who are not told what goods cost.
+  int? get profit {
+    if (isVoided || items.isEmpty) return null;
+    int cost = 0;
+    for (final SaleItemData item in items) {
+      final int? unitCost = item.unitCost;
+      if (unitCost == null) return null;
+      cost += (unitCost * item.quantityMilli / 1000).round();
+    }
+    return taxableAmount - cost;
+  }
+
   String get customerName => customer?.name ?? 'Walk-in customer';
 
   factory SaleData.fromJson(Map<String, dynamic> json) => SaleData(
@@ -89,7 +107,10 @@ class SaleData {
     roundOff: parseInt(json['round_off']) ?? 0,
     finalAmount: parseInt(json['final_amount']) ?? 0,
     status: json['status'],
-    createdAt: parseDate(json['created_at'])?.toLocal(),
+    // Offline bills reach the server later than they were made.
+    createdAt:
+        parseDate(json['client_created_at'] ?? json['created_at'])?.toLocal(),
+    businessDate: parseDay(json['business_date']),
     items: parseList(json['items'], SaleItemData.fromJson),
     tenders: parseList(json['tenders'], SaleTenderData.fromJson),
     customer:
@@ -102,6 +123,7 @@ class SaleData {
 }
 
 class SaleItemData {
+  int? id;
   int? productId;
   String productName;
   String? hsnSac;
@@ -114,7 +136,11 @@ class SaleItemData {
   int taxAmount;
   int totalAmount;
 
+  /// Purchase price of one unit when it was sold.
+  int? unitCost;
+
   SaleItemData({
+    this.id,
     this.productId,
     required this.productName,
     this.hsnSac,
@@ -126,9 +152,11 @@ class SaleItemData {
     this.taxRate = 0,
     this.taxAmount = 0,
     this.totalAmount = 0,
+    this.unitCost,
   });
 
   factory SaleItemData.fromJson(Map<String, dynamic> json) => SaleItemData(
+    id: parseInt(json['id']),
     productId: parseInt(json['product_id']),
     productName: '${json['product_name'] ?? ''}',
     hsnSac: json['hsn_sac'],
@@ -143,6 +171,7 @@ class SaleItemData {
         (parseInt(json['sgst_amount']) ?? 0) +
         (parseInt(json['igst_amount']) ?? 0),
     totalAmount: parseInt(json['total_amount']) ?? 0,
+    unitCost: parseInt(json['cost_snapshot']),
   );
 }
 

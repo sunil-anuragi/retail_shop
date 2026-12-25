@@ -1,0 +1,13 @@
+{
+ "name": "Zed Traders",
+ "phone": null,
+ "gstin": "27AAACZ1234A1Z5",
+ "address": null,
+ "state_code": "27",
+ "shop_id": 1,
+ "opening_balance": 10000,
+ "updated_at": "2026-12-25T16:35:13.000000Z",
+ "created_at": "2026-12-25T16:35:13.000000Z",
+ "id": 4,
+ "current_balance": 10000
+}

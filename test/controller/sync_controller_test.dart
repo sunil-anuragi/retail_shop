@@ -33,21 +33,25 @@ void main() {
   });
   tearDown(Get.reset);
 
-  testWidgets('a refused bill keeps its reason and lets the rest through', (
-    _,
-  ) async {
+  test('a refused bill keeps its reason and lets the rest through', () async {
     api.answers['POST sync/sales'] =
         (r) =>
             r.data['sales'][0]['client_txn_id'] == 'bad'
-                ? (500, {'message': 'SQLSTATE'})
+                ? (
+                  200,
+                  {
+                    'results': [
+                      {'status': 'failed', 'error': 'Customer not found'},
+                    ],
+                  },
+                )
                 : (200, fixture('sync_upload'));
-    api.on('POST', 'sales', {'message': 'Insufficient stock'}, status: 422);
     await sync.addPending(bill('bad'));
     await sync.addPending(bill('good'));
 
     expect(await sync.flush(), 1);
     expect(sync.pending.single.clientTxnId, 'bad');
-    expect(sync.pending.single.error, 'Insufficient stock');
+    expect(sync.pending.single.error, 'Customer not found');
 
     // Not tried again until someone asks for it.
     final int before = api.requests.length;
@@ -55,16 +59,17 @@ void main() {
     expect(api.requests.length, before);
   });
 
-  testWidgets('a discounted bill skips sync/sales, which drops discounts', (
-    _,
-  ) async {
-    await sync.addPending(bill('d', discount: 5));
+  test('a saved bill keeps its discount, counter and time', () async {
+    final PendingSale sale = bill('d', discount: 5);
+    await sync.addPending(sale);
     expect(await sync.flush(), 1);
-    expect(api.sent('POST', 'sync/sales'), isEmpty);
-    expect(api.sent('POST', 'sales').single.data['discount_percentage'], 5);
+    final Map sent = api.sent('POST', 'sync/sales').single.data['sales'][0];
+    expect(sent['discount_percentage'], 5);
+    expect(sent['counter_code'], 'A');
+    expect(DateTime.parse(sent['client_created_at']), sale.createdAt.toUtc());
   });
 
-  testWidgets('stops at the first bill when the connection is gone', (_) async {
+  test('stops at the first bill when the connection is gone', () async {
     api.offline('POST', 'sync/sales');
     await sync.addPending(bill('a'));
     await sync.addPending(bill('b'));
@@ -74,9 +79,21 @@ void main() {
     expect(sync.isSyncing.value, isFalse);
   });
 
-  testWidgets('a bill of another shop is never sent to this one', (_) async {
+  test('a bill of another shop is never sent to this one', () async {
     await sync.addPending(bill('x', shopId: 99));
     expect(await sync.flush(), 0);
     expect(api.sent('POST', 'sync/sales'), isEmpty);
+  });
+
+  test('a bill keeps waiting while the server is down for a moment', () async {
+    api.on('POST', 'sync/sales', {'message': 'Down'}, status: 503);
+    await sync.addPending(bill('a'));
+    await sync.addPending(bill('b', discount: 5));
+    expect(await sync.flush(), 0);
+    expect(sync.waitingCount, 2);
+    expect(sync.refusedCount, 0);
+
+    api.on('POST', 'sync/sales', fixture('sync_upload'));
+    expect(await sync.flush(), 2);
   });
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:retail_shop/commonWidget/custom_app_bar.dart';
 import 'package:retail_shop/commonWidget/tender_split_widget.dart';
 import 'package:retail_shop/custom_widget.dart';
@@ -11,6 +10,7 @@ import 'package:retail_shop/screens/drawer/report/viewModel/report_view_model.da
 import 'package:retail_shop/util/api_status_manage_widget.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:retail_shop/util/show_date.dart';
 
 class ReportView extends GetView<ReportViewModel> {
   static const reportView = '/reportView';
@@ -37,11 +37,14 @@ class ReportView extends GetView<ReportViewModel> {
           Obx(
             () => TextButton.icon(
               onPressed: () => _pickDate(context),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.whiteColor,
+              ),
               icon: const Icon(Icons.calendar_today_rounded, size: 18),
               label: CustomWidget.text(
-                DateFormat('dd MMM yyyy').format(controller.date.value),
+                showDate('dd MMM yyyy', controller.date.value),
                 fontWeight: FontWeight.w600,
-                color: AppColors.primaryColor,
+                color: AppColors.whiteColor,
               ),
             ),
           ),
@@ -76,14 +79,20 @@ class ReportView extends GetView<ReportViewModel> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomWidget.text(
-                  Money.format(s.total),
-                  fontSize: 34,
-                  fontWeight: FontWeight.w800,
-                  tabular: true,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: CustomWidget.text(
+                    Money.format(s.total),
+                    fontSize: AppFontSize.display,
+                    fontWeight: FontWeight.w800,
+                    tabular: true,
+                  ),
                 ),
                 CustomWidget.text(
-                  '${s.billCount} bills, ${Money.short(s.averageBill)} on average',
+                  '@count bills, @amount on average'.trParams({
+                    'count': '${s.billCount}',
+                    'amount': Money.short(s.averageBill),
+                  }),
                   color: AppColors.mutedTextColor,
                 ),
                 const Divider(height: 32),
@@ -128,23 +137,24 @@ class ReportView extends GetView<ReportViewModel> {
   }
 
   Widget _slabRow(String a, String b, String c, {bool isHeader = false}) {
-    Widget cell(String text, TextAlign align) => Expanded(
-      child: CustomWidget.text(
-        text,
-        textAlign: align,
-        fontWeight: isHeader ? FontWeight.w600 : FontWeight.w400,
-        color: isHeader ? AppColors.mutedTextColor : AppColors.textColor,
-        tabular: true,
+    Widget cell(String text) => CustomWidget.text(
+      text,
+      fontWeight: isHeader ? FontWeight.w600 : FontWeight.w400,
+      color: isHeader ? AppColors.mutedTextColor : AppColors.textColor,
+      tabular: true,
+    );
+    // Amounts shrink when they are too wide. They never break over two lines.
+    Widget amount(String text) => Expanded(
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: FittedBox(fit: BoxFit.scaleDown, child: cell(text)),
       ),
     );
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.h),
       child: Row(
-        children: [
-          cell(a, TextAlign.start),
-          cell(b, TextAlign.end),
-          cell(c, TextAlign.end),
-        ],
+        spacing: 8.w,
+        children: [SizedBox(width: 56.w, child: cell(a)), amount(b), amount(c)],
       ),
     );
   }

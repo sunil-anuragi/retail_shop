@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:retail_shop/api/api.dart';
 import 'package:retail_shop/commonWidget/custom_app_bar.dart';
 import 'package:retail_shop/commonWidget/paged_list_widget.dart';
 import 'package:retail_shop/custom_widget.dart';
@@ -10,10 +11,14 @@ import 'package:retail_shop/screens/bottomBar/module/customer/view/add_customer_
 import 'package:retail_shop/screens/bottomBar/module/customer/viewModel/customer_view_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/customer/widget/customer_widget.dart';
 import 'package:retail_shop/screens/bottomBar/viewModel/bottom_bar_view_model.dart';
+import 'package:retail_shop/screens/drawer/ledger/model/ledger_model.dart';
+import 'package:retail_shop/screens/drawer/ledger/view/ledger_view.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
 
 class CustomerView extends GetView<CustomerViewModel> {
+  static const customerView = '/customerView';
+
   const CustomerView({super.key});
 
   @override
@@ -21,10 +26,9 @@ class CustomerView extends GetView<CustomerViewModel> {
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Customers',
-        isShowDrawer: true,
         actions: [
           IconButton(
-            tooltip: 'Add customer',
+            tooltip: 'Add customer'.tr,
             icon: const Icon(Icons.person_add_alt_1_rounded),
             onPressed: () => Get.toNamed(AddCustomerView.addCustomerView),
           ),
@@ -45,7 +49,7 @@ class CustomerView extends GetView<CustomerViewModel> {
                     controller.search.value.isEmpty
                         ? null
                         : IconButton(
-                          tooltip: 'Clear search',
+                          tooltip: 'Clear search'.tr,
                           icon: const Icon(Icons.close_rounded),
                           onPressed: controller.clearSearch,
                         ),
@@ -92,7 +96,7 @@ class _CustomerDetail extends StatelessWidget {
           12.0.h.sizeBoxFromHeight(),
           CustomWidget.text(
             customer.name,
-            fontSize: 18,
+            fontSize: AppFontSize.title,
             fontWeight: FontWeight.w700,
           ),
           if (customer.address != null) ...[
@@ -111,17 +115,28 @@ class _CustomerDetail extends StatelessWidget {
                 ? 'No limit'
                 : Money.format(customer.creditLimit!),
           ),
-          // The API has no current balance, only the one the account began with.
-          CustomWidget.amountRow(
-            'Opening balance',
-            Money.format(customer.openingBalance),
-          ),
           18.0.h.sizeBoxFromHeight(),
+          CustomWidget.customOutlineButton(
+            btnText: 'Account and payments',
+            icon: Icons.menu_book_rounded,
+            callBack: () {
+              Get.back();
+              Get.toNamed(
+                LedgerView.ledgerView,
+                arguments: LedgerParty(
+                  ApiUrl.customers,
+                  customer.id,
+                  customer.name,
+                ),
+              );
+            },
+          ),
+          12.0.h.sizeBoxFromHeight(),
           CustomWidget.customButton(
             btnText: 'Bill this customer',
             icon: Icons.point_of_sale_rounded,
             callBack: () {
-              Get.back();
+              Get.until((route) => route.isFirst);
               Get.find<BillingViewModel>().customer.value = customer;
               Get.find<BottomBarViewModel>().changeTab(
                 BottomBarViewModel.billing,

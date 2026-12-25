@@ -2,36 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/bottomBar/module/product/model/product_model.dart';
+import 'package:retail_shop/screens/bottomBar/module/product/widget/product_image_widget.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:retail_shop/util/money.dart';
+import 'package:get/get.dart';
 
-/// Product row used by the product list and the billing screen.
+/// Product row used by the product pickers.
 class ProductWidget extends StatelessWidget {
   final ProductData product;
   final VoidCallback onTap;
 
-  /// Units of this product already in the bill, in thousandths.
-  final int inCartMilli;
-  final bool isShowAdd;
-
-  const ProductWidget({
-    super.key,
-    required this.product,
-    required this.onTap,
-    this.inCartMilli = 0,
-    this.isShowAdd = false,
-  });
+  const ProductWidget({super.key, required this.product, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.whiteColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        side: BorderSide(
-          color:
-              inCartMilli > 0 ? AppColors.primaryColor : AppColors.borderColor,
-        ),
+        borderRadius: BorderRadius.circular(14.r),
+        side: const BorderSide(color: AppColors.borderColor),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -40,6 +29,15 @@ class ProductWidget extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
           child: Row(
             children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10.r),
+                child: ProductImageWidget(
+                  product: product,
+                  height: 44.r,
+                  width: 44.r,
+                ),
+              ),
+              10.0.w.sizeBoxFromWidth(),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,7 +45,8 @@ class ProductWidget extends StatelessWidget {
                     CustomWidget.text(
                       product.name,
                       fontWeight: FontWeight.w600,
-                      maxLine: 2,
+                      // The pack size is at the end of the name.
+                      maxLine: 3,
                     ),
                     4.0.h.sizeBoxFromHeight(),
                     StockLabel(product: product),
@@ -60,49 +59,51 @@ class ProductWidget extends StatelessWidget {
                 children: [
                   CustomWidget.text(
                     Money.short(product.sellingPrice),
-                    fontSize: 16,
+                    fontSize: AppFontSize.body,
                     fontWeight: FontWeight.w700,
                     tabular: true,
                   ),
                   CustomWidget.text(
-                    'per ${product.unitCode}',
-                    fontSize: 12,
+                    'per @unit'.trParams({'unit': product.unitCode}),
+                    fontSize: AppFontSize.small,
                     color: AppColors.mutedTextColor,
                   ),
                 ],
               ),
-              if (isShowAdd) ...[
-                12.0.w.sizeBoxFromWidth(),
-                Container(
-                  constraints: BoxConstraints(minWidth: 36.r),
-                  height: 36.r,
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.symmetric(horizontal: 6.w),
-                  decoration: BoxDecoration(
-                    color:
-                        inCartMilli > 0
-                            ? AppColors.primaryColor
-                            : AppColors.primaryLightColor,
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child:
-                      inCartMilli > 0
-                          ? CustomWidget.text(
-                            Quantity.format(inCartMilli),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.whiteColor,
-                          )
-                          : Icon(
-                            Icons.add_rounded,
-                            size: 20.r,
-                            color: AppColors.primaryColor,
-                            semanticLabel: 'Add to bill',
-                          ),
-                ),
-              ],
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Price with its unit on one line, made smaller if it does not fit.
+class ProductPrice extends StatelessWidget {
+  final ProductData product;
+
+  const ProductPrice({super.key, required this.product});
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          CustomWidget.text(
+            Money.short(product.sellingPrice),
+            fontSize: AppFontSize.body,
+            fontWeight: FontWeight.w800,
+            tabular: true,
+          ),
+          CustomWidget.text(
+            ' / ${product.unitCode}',
+            fontSize: AppFontSize.small,
+            color: AppColors.mutedTextColor,
+          ),
+        ],
       ),
     );
   }
@@ -126,14 +127,14 @@ class StockLabel extends StatelessWidget {
     }
     if (product.isLowStock) {
       return CustomWidget.statusChip(
-        'Low: $left left',
+        'Low: @quantity left'.trParams({'quantity': left}),
         color: AppColors.pendingColor,
         background: AppColors.pendingBgColor,
       );
     }
     return CustomWidget.text(
-      '$left in stock',
-      fontSize: 12,
+      '@quantity in stock'.trParams({'quantity': left}),
+      fontSize: AppFontSize.small,
       color: AppColors.mutedTextColor,
     );
   }

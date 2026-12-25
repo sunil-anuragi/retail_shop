@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:retail_shop/commonWidget/custom_app_bar.dart';
+import 'package:retail_shop/commonWidget/date_filter_widget.dart';
+import 'package:retail_shop/commonWidget/figure_card_widget.dart';
 import 'package:retail_shop/commonWidget/paged_list_widget.dart';
 import 'package:retail_shop/commonWidget/pending_banner_widget.dart';
 import 'package:retail_shop/custom_widget.dart';
@@ -10,63 +10,79 @@ import 'package:retail_shop/screens/bottomBar/module/sales/model/sale_model.dart
 import 'package:retail_shop/screens/bottomBar/module/sales/view/sale_detail_view.dart';
 import 'package:retail_shop/screens/bottomBar/module/sales/viewModel/sales_view_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/sales/widget/sale_widget.dart';
+import 'package:retail_shop/screens/drawer/report/model/day_summary_model.dart';
+import 'package:retail_shop/util/date_ranges.dart';
+import 'package:retail_shop/util/money.dart';
 
 class SalesView extends GetView<SalesViewModel> {
   const SalesView({super.key});
 
-  Future<void> _pickDate(BuildContext context) async {
-    final DateTime now = DateTime.now();
-    final DateTime? day = await showDatePicker(
-      context: context,
-      initialDate: controller.date.value ?? now,
-      firstDate: DateTime(now.year - 5),
-      lastDate: now,
+  /// A cashier sees the total of the bills in the list, which are their own.
+  Widget _totals() {
+    final totals = controller.totals.value;
+    if (totals != null) {
+      final int sold = totals.netSales + totals.refunds;
+      return FigureCardWidget(
+        title: 'Sales after returns',
+        amount: Money.short(totals.netSales),
+        caption: DateRanges.show(controller.range.value),
+        figures: [
+          ('Bills', '${totals.billCount}'),
+          (
+            'Average bill',
+            totals.billCount == 0
+                ? '-'
+                : Money.short((sold / totals.billCount).round()),
+          ),
+          ('Returned', Money.short(totals.refunds)),
+          ('Profit on goods', Money.short(totals.grossProfit)),
+        ],
+      );
+    }
+    final status = controller.sales.status.value;
+    if (controller.catalog.isManager || status.data.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final DaySummary s = DaySummary.fromSales(status.data);
+    return FigureCardWidget(
+      title:
+          controller.sales.hasMore
+              ? 'Newest @count bills'.trParams({
+                'count': '${status.data.length}',
+              })
+              : 'Sales',
+      amount: Money.short(s.total),
+      caption: DateRanges.show(controller.range.value),
+      figures: [
+        ('Bills', '${s.billCount}'),
+        ('Average bill', Money.short(s.averageBill)),
+        ('Discounts', Money.short(s.discount)),
+      ],
     );
-    if (day != null) controller.selectDate(day);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Sales',
-        isShowDrawer: true,
-        actions: [
-          IconButton(
-            tooltip: 'Choose a date',
-            icon: const Icon(Icons.calendar_today_rounded),
-            onPressed: () => _pickDate(context),
-          ),
-        ],
-      ),
+      appBar: const CustomAppBar(title: 'Sales'),
       body: Column(
         children: [
           const PendingBannerWidget(),
-          Obx(() {
-            final DateTime? day = controller.date.value;
-            if (day == null) return const SizedBox.shrink();
-            return Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: InputChip(
-                  label: CustomWidget.text(
-                    DateFormat('dd MMM yyyy').format(day),
-                    fontWeight: FontWeight.w600,
-                  ),
-                  deleteButtonTooltipMessage: 'Show all dates',
-                  onPressed: () => _pickDate(context),
-                  onDeleted: () => controller.selectDate(null),
-                ),
-              ),
-            );
-          }),
+          Obx(
+            () => DateFilterWidget(
+              range: controller.range.value,
+              onSelected: controller.selectRange,
+            ),
+          ),
           Expanded(
             child: PagedListWidget<SaleData>(
               loader: controller.sales,
+              header: Obx(_totals),
+              onRefresh: controller.reload,
               itemBuilder:
                   (s) => SaleWidget(
                     sale: s,
+                    isProfitShown: true,
                     onTap:
                         () => Get.toNamed(
                           SaleDetailView.saleDetailView,
@@ -76,7 +92,7 @@ class SalesView extends GetView<SalesViewModel> {
               emptyWidget: CustomWidget.messageWidget(
                 icon: Icons.receipt_long_outlined,
                 title: 'No sales found',
-                message: 'Bills appear here as soon as they are paid.',
+                message: 'Choose other dates above, or make a new bill.',
               ),
             ),
           ),

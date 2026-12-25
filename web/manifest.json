@@ -1,11 +1,11 @@
 {
-    "name": "retail_shop",
-    "short_name": "retail_shop",
+    "name": "Retail Billing",
+    "short_name": "Retail Billing",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#5828A3",
+    "theme_color": "#5828A3",
+    "description": "Retail billing for shop counters",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:retail_shop/commonWidget/brand_logo_widget.dart';
+import 'package:retail_shop/commonWidget/language_widget.dart';
 import 'package:retail_shop/custom_widget.dart';
 import 'package:retail_shop/screens/authentications/viewModel/authentication_view_model.dart';
 import 'package:retail_shop/util/app_constant.dart';
@@ -24,51 +27,61 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.inkColor,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: LayoutBuilder(
+          builder:
+              (_, box) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: box.maxHeight),
+                  child: Column(
+                    children: [
+                      _header(),
+                      const CounterEdge(),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(24.w, 32.h, 24.w, 32.h),
+                        child: _column(_form()),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+        ),
+      ),
+    );
+  }
+
+  Widget _column(Widget child) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 440),
+      child: SizedBox(width: double.infinity, child: child),
+    ),
+  );
+
+  Widget _header() {
+    return Container(
+      width: double.infinity,
+      color: AppColors.primaryColor,
+      padding: EdgeInsets.fromLTRB(
+        24.w,
+        MediaQuery.paddingOf(context).top + 32.h,
+        24.w,
+        32.h,
+      ),
+      child: _column(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(24.w, 48.h, 24.w, 32.h),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.receipt_long_rounded,
-                    size: 34.r,
-                    color: AppColors.turmericColor,
-                  ),
-                  12.0.w.sizeBoxFromWidth(),
-                  CustomWidget.text(
-                    AppString.appName,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.whiteColor,
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.backgroundColor,
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(24.r),
-                  ),
-                ),
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(24.w, 32.h, 24.w, 32.h),
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 440),
-                      child: _form(),
-                    ),
-                  ),
-                ),
-              ),
+            const LanguageBar(),
+            24.0.h.sizeBoxFromHeight(),
+            BrandLogo(height: 44.r),
+            28.0.h.sizeBoxFromHeight(),
+            CustomWidget.text(
+              'GST billing for your shop counter',
+              fontSize: AppFontSize.display,
+              fontWeight: FontWeight.w800,
+              color: AppColors.whiteColor,
             ),
           ],
         ),
@@ -85,7 +98,7 @@ class _LoginViewState extends State<LoginView> {
           children: [
             CustomWidget.text(
               'Log in to your counter',
-              fontSize: 22,
+              fontSize: AppFontSize.heading,
               fontWeight: FontWeight.w700,
             ),
             24.0.h.sizeBoxFromHeight(),
@@ -116,8 +129,8 @@ class _LoginViewState extends State<LoginView> {
                 suffixIcon: IconButton(
                   tooltip:
                       controller.isPasswordHidden.value
-                          ? 'Show password'
-                          : 'Hide password',
+                          ? 'Show password'.tr
+                          : 'Hide password'.tr,
                   icon: Icon(
                     controller.isPasswordHidden.value
                         ? Icons.visibility_outlined

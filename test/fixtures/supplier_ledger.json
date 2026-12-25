@@ -1,0 +1,85 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 5,
+   "shop_id": 1,
+   "supplier_id": 2,
+   "type": "payment",
+   "amount": -5000,
+   "balance_after": 1252200,
+   "reference_type": "Payment",
+   "reference_id": 1,
+   "notes": "Paid via upi (U1)",
+   "created_at": "2026-12-25T16:35:14.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "supplier_id": 2,
+   "type": "purchase",
+   "amount": 57200,
+   "balance_after": 1257200,
+   "reference_type": "Purchase",
+   "reference_id": 2,
+   "notes": "Purchase Invoice #INV-77",
+   "created_at": "2026-12-25T16:35:13.000000Z"
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "supplier_id": 2,
+   "type": "opening",
+   "amount": 1200000,
+   "balance_after": 1200000,
+   "reference_type": null,
+   "reference_id": null,
+   "notes": "Opening supplier balance",
+   "created_at": "2026-11-25T16:35:09.000000Z"
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8123/api/v1/suppliers/2/ledger?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8123/api/v1/suppliers/2/ledger?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8123/api/v1/suppliers/2/ledger?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8123/api/v1/suppliers/2/ledger",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 3,
+ "total": 3,
+ "party": {
+  "id": 2,
+  "shop_id": 1,
+  "name": "Amul Fresh Dairy Depot",
+  "phone": "079-26558899",
+  "address": "Amul Dairy Hub, Mithakhali Cross Roads, Ahmedabad, Gujarat",
+  "gstin": "24AAAAG9988C1ZR",
+  "state_code": "24",
+  "opening_balance": 1200000,
+  "is_active": true,
+  "created_at": "2026-12-25T16:35:09.000000Z",
+  "updated_at": "2026-12-25T16:35:09.000000Z",
+  "current_balance": 1252200
+ }
+}

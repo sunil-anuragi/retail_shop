@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:retail_shop/enum/app_language.dart';
 import 'package:retail_shop/util/app_constant.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -11,24 +12,36 @@ class CustomWidget {
     String text, {
     Color color = AppColors.textColor,
     FontWeight fontWeight = FontWeight.w400,
-    double fontSize = 14,
+    double fontSize = AppFontSize.body,
     TextAlign textAlign = TextAlign.start,
     int? maxLine,
     TextOverflow? overflow,
     double? height,
     bool tabular = false,
   }) {
+    final bool isHeading = fontSize >= AppFontSize.title;
     return Text(
       text.tr,
       textAlign: textAlign,
       maxLines: maxLine,
       overflow: overflow ?? (maxLine == null ? null : TextOverflow.ellipsis),
       style: TextStyle(
-        fontFamily: AppString.fontFamily,
+        fontFamily:
+            isHeading ? AppString.headingFontFamily : AppString.fontFamily,
         color: color,
         fontSize: fontSize.sp,
         fontWeight: fontWeight,
-        height: height,
+        height:
+            height ??
+            (AppLanguage.isIndic
+                ? (isHeading ? 1.35 : 1.45)
+                : (isHeading ? 1.2 : 1.35)),
+        // Tighter as it gets bigger, as on the landing page. Hindi and
+        // Gujarati letters are joined and must not be moved.
+        letterSpacing:
+            fontSize >= AppFontSize.heading && !AppLanguage.isIndic
+                ? fontSize.sp * -0.02
+                : 0,
         fontFeatures: tabular ? const [FontFeature.tabularFigures()] : null,
       ),
     );
@@ -55,7 +68,7 @@ class CustomWidget {
           disabledBackgroundColor: isLoading ? bg : AppColors.borderColor,
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.r),
+            borderRadius: BorderRadius.circular(12.r),
           ),
         ),
         child:
@@ -88,7 +101,7 @@ class CustomWidget {
           ),
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.r),
+            borderRadius: BorderRadius.circular(12.r),
           ),
         ),
         child: _buttonLabel(
@@ -112,8 +125,8 @@ class CustomWidget {
         Flexible(
           child: text(
             label,
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
+            fontSize: AppFontSize.body,
+            fontWeight: FontWeight.w700,
             color: color,
             maxLine: 1,
           ),
@@ -125,7 +138,7 @@ class CustomWidget {
   static BoxDecoration customBoxDecoration({
     Color color = AppColors.whiteColor,
     Color boxBorderColor = AppColors.borderColor,
-    double borderRadius = 12,
+    double borderRadius = 14,
   }) {
     return BoxDecoration(
       color: color,
@@ -159,12 +172,13 @@ class CustomWidget {
   }) {
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10.r),
+          borderRadius: BorderRadius.circular(12.r),
           borderSide: BorderSide(color: color, width: width),
         );
     TextStyle style(Color color) => TextStyle(
       fontFamily: AppString.fontFamily,
-      fontSize: 15.sp,
+      fontSize: AppFontSize.body.sp,
+      letterSpacing: 0,
       color: color,
     );
     return TextFormField(
@@ -175,7 +189,7 @@ class CustomWidget {
       obscureText: obscureText,
       maxLength: maxLength,
       maxLines: maxLines,
-      validator: validator,
+      validator: validator == null ? null : (v) => validator(v)?.tr,
       onChanged: onChange,
       onFieldSubmitted: onSubmit,
       keyboardType: textInputType,
@@ -233,12 +247,19 @@ class CustomWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 40.r, color: AppColors.mutedTextColor),
-            12.0.h.sizeBoxFromHeight(),
+            Container(
+              padding: EdgeInsets.all(18.r),
+              decoration: BoxDecoration(
+                color: AppColors.primaryLightColor,
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: Icon(icon, size: 32.r, color: AppColors.primaryColor),
+            ),
+            16.0.h.sizeBoxFromHeight(),
             text(
               title,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
+              fontSize: AppFontSize.title,
+              fontWeight: FontWeight.w700,
               textAlign: TextAlign.center,
             ),
             if (message != null) ...[
@@ -295,7 +316,7 @@ class CustomWidget {
       ),
       child: text(
         label,
-        fontSize: 12,
+        fontSize: AppFontSize.caption,
         fontWeight: FontWeight.w600,
         color: color,
       ),
@@ -321,13 +342,30 @@ class CustomWidget {
     );
   }
 
+  /// White card that groups one block of a screen.
+  static Widget section({required List<Widget> children}) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.r),
+      decoration: customBoxDecoration(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      ),
+    );
+  }
+
   static Widget sectionTitle(String title, {Widget? trailing}) {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Row(
         children: [
           Expanded(
-            child: text(title, fontSize: 16, fontWeight: FontWeight.w700),
+            child: text(
+              title,
+              fontSize: AppFontSize.title,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           if (trailing != null) trailing,
         ],
@@ -343,8 +381,8 @@ class CustomWidget {
     return ChoiceChip(
       label: text(
         label,
-        fontSize: 13,
-        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+        fontSize: AppFontSize.small,
+        fontWeight: FontWeight.w600,
         color: selected ? AppColors.whiteColor : AppColors.textColor,
       ),
       selected: selected,
@@ -354,7 +392,7 @@ class CustomWidget {
       side: BorderSide(
         color: selected ? AppColors.primaryColor : AppColors.borderColor,
       ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       materialTapTargetSize: MaterialTapTargetSize.padded,
       onSelected: (_) => onTap(),
     );
@@ -369,7 +407,11 @@ class CustomWidget {
     final bool? result = await Get.dialog<bool>(
       AlertDialog(
         backgroundColor: AppColors.whiteColor,
-        title: text(title, fontSize: 18, fontWeight: FontWeight.w700),
+        title: text(
+          title,
+          fontSize: AppFontSize.title,
+          fontWeight: FontWeight.w700,
+        ),
         content: text(message),
         actions: [
           TextButton(
@@ -405,7 +447,7 @@ class CustomWidget {
       isScrollControlled: true,
       backgroundColor: AppColors.whiteColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
       ),
     );
   }

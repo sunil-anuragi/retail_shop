@@ -7,6 +7,7 @@ import 'package:retail_shop/controllers/sync_controller.dart';
 import 'package:retail_shop/enum/tender_type.dart';
 import 'package:retail_shop/screens/authentications/viewModel/authentication_view_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/billing/model/cart_model.dart';
+import 'package:retail_shop/screens/bottomBar/module/billing/model/discount_approval_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/customer/model/customer_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/product/model/product_model.dart';
 import 'package:retail_shop/screens/bottomBar/module/sales/model/sale_model.dart';
@@ -33,6 +34,13 @@ class BillingViewModel extends BaseController {
   final RxString search = ''.obs;
   final RxnInt categoryId = RxnInt();
 
+  /// Stands for the "Most sold" filter among the category ids.
+  static const int mostSold = -1;
+  static const int _mostSoldSize = 20;
+
+  /// Bills each product was on, counted on this device.
+  final RxMap<int, int> soldCounts = <int, int>{}.obs;
+
   /// On a phone the products and the bill share the screen.
   final RxBool isBillShown = false.obs;
 
@@ -41,12 +49,15 @@ class BillingViewModel extends BaseController {
   final Rxn<CustomerData> customer = Rxn<CustomerData>();
   final RxDouble discountPercent = 0.0.obs;
   final RxString discountReason = ''.obs;
+  final Rxn<DiscountApproval> approval = Rxn<DiscountApproval>();
   final RxList<HeldBill> heldBills = <HeldBill>[].obs;
 
   /// Payment
   final Rx<TenderType> method = TenderType.cash.obs;
   final RxBool isSplit = false.obs;
-  final RxInt cashReceived = 0.obs;
+
+  /// Null while the customer pays the exact amount.
+  final RxnInt cashReceived = RxnInt();
   final RxMap<TenderType, int> split = <TenderType, int>{}.obs;
   final TextEditingController cashController = TextEditingController();
   final TextEditingController referenceController = TextEditingController();
@@ -61,7 +72,8 @@ class BillingViewModel extends BaseController {
   @override
   void onInit() {
     super.onInit();
-    _loadHeldBills();
+    _heldBillsReady;
+    _soldCountsReady;
     // Trying the same bill again must reuse the id so it cannot be posted
     // twice. Once the bill changes it is a different sale and needs a new one.
     everAll([
@@ -69,7 +81,18 @@ class BillingViewModel extends BaseController {
       customer,
       discountPercent,
     ], (_) => _txnId = const Uuid().v4());
+    // What was wrong may be solved now.
+    everAll([
+      cart,
+      customer,
+      discountPercent,
+      cashReceived,
+      split,
+    ], (_) => paymentError.value = null);
   }
+
+  /// Resolves once saved bills are in memory; nothing may write before that.
+  late final Future<void> _heldBillsReady = _loadHeldBills();
 
   Future<void> _loadHeldBills() async {
     try {
@@ -82,6 +105,48 @@ class BillingViewModel extends BaseController {
     }
   }
 
+  late final Future<void> _soldCountsReady = _loadSoldCounts();
+
+  Future<void> _loadSoldCounts() async {
+    try {
+      soldCounts.value = await _userDetails.getSoldCounts;
+    } catch (e) {
+      logger('Sold counts could not be read: $e');
+    }
+  }
+
+  /// Only a shortcut on the billing screen, so a failure never stops a sale.
+  Future<void> _countSold(List<CartItem> items) async {
+    try {
+      await _soldCountsReady;
+      for (final CartItem item in items) {
+        soldCounts[item.productId] = (soldCounts[item.productId] ?? 0) + 1;
+      }
+      await _userDetails.saveSoldCounts(soldCounts);
+    } catch (e) {
+      logger('Sold counts could not be saved: $e');
+    }
+  }
+
+  /// Categories for the billing screen, "Most sold" first once there are any.
+  List<CategoryData> get filters => [
+    if (soldCounts.isNotEmpty) CategoryData(id: mostSold, name: 'Most sold'),
+    ...catalog.categories,
+  ];
+
+  List<ProductData> get shownProducts {
+    if (categoryId.value != mostSold) {
+      return catalog.search(search.value, categoryId: categoryId.value);
+    }
+    final List<ProductData> products =
+        catalog
+            .search(search.value)
+            .where((e) => soldCounts.containsKey(e.id))
+            .toList()
+          ..sort((a, b) => soldCounts[b.id]!.compareTo(soldCounts[a.id]!));
+    return products.take(_mostSoldSize).toList();
+  }
+
   // ---------------------------------------------------------------- totals
 
   TaxResult get totals {
@@ -90,10 +155,7 @@ class BillingViewModel extends BaseController {
     final String gstin = customer.value?.gstin ?? '';
     return TaxEngine.calculate(
       items: lines,
-      billDiscount: TaxEngine.percentOf(
-        TaxEngine.subtotal(lines),
-        discountPercent.value,
-      ),
+      billDiscount: _billDiscount(TaxEngine.subtotal(lines)),
       gstScheme: catalog.settings.gstScheme,
       priceMode: catalog.settings.priceMode,
       shopState: shopState,
@@ -102,11 +164,30 @@ class BillingViewModel extends BaseController {
     );
   }
 
+  /// Never above the limit, not even by the rounding of a paisa: 5% of ₹275.30
+  /// rounds up to 5.002%, and older servers refuse that.
+  int _billDiscount(int subtotal) {
+    int discount = TaxEngine.percentOf(subtotal, discountPercent.value);
+    final double limit = catalog.discountLimit;
+    if (discountPercent.value > limit) return discount;
+    while (discount > 0 && discount / subtotal * 100 > limit) {
+      discount--;
+    }
+    return discount;
+  }
+
+  /// The percentage from which the server arrives at exactly [r]'s discount.
+  double _discountPercentFor(TaxResult r) =>
+      r.discount == TaxEngine.percentOf(r.subtotal, discountPercent.value)
+          ? discountPercent.value
+          : r.discount * 100 / r.subtotal;
+
   // ------------------------------------------------------------------ cart
 
-  int quantityInCart(int productId) =>
-      cart.firstWhereOrNull((e) => e.productId == productId)?.quantityMilli ??
-      0;
+  CartItem? cartItem(int productId) =>
+      cart.firstWhereOrNull((e) => e.productId == productId);
+
+  int quantityInCart(int productId) => cartItem(productId)?.quantityMilli ?? 0;
 
   /// The shop setting says whether stock may go below zero.
   bool _isStockEnough(int productId, int quantityMilli) {
@@ -119,16 +200,20 @@ class BillingViewModel extends BaseController {
     showError(
       msg:
           product.isOutOfStock
-              ? '${product.name} is out of stock'
-              : 'Only ${Quantity.format(product.stockMilli)} ${product.unitCode} of ${product.name} left',
+              ? '@name is out of stock'.trParams({'name': product.name})
+              : 'Only @quantity of @name left'.trParams({
+                'quantity':
+                    '${Quantity.format(product.stockMilli)} ${product.unitCode}',
+                'name': product.name,
+              }),
     );
     return false;
   }
 
   bool addProduct(ProductData product) {
-    final CartItem? item = cart.firstWhereOrNull(
-      (e) => e.productId == product.id,
-    );
+    // The bill being posted is cleared when it is done.
+    if (isSaving.value) return false;
+    final CartItem? item = cartItem(product.id);
     if (item != null) return setQuantity(item, item.quantityMilli + 1000);
     if (!_isStockEnough(product.id, 1000)) return false;
     cart.add(CartItem.fromProduct(product));
@@ -138,10 +223,16 @@ class BillingViewModel extends BaseController {
   bool setQuantity(CartItem item, int quantityMilli) {
     if (quantityMilli <= 0) {
       cart.remove(item);
+      if (cart.isEmpty) isBillShown.value = false;
       return true;
     }
     if (!item.allowFractional && quantityMilli % 1000 != 0) {
-      showError(msg: '${item.name} is sold in whole ${item.unitCode} only');
+      showError(
+        msg: '@name is sold in whole @unit only'.trParams({
+          'name': item.name,
+          'unit': item.unitCode,
+        }),
+      );
       return false;
     }
     // Lowering a quantity is always fine, even if stock has since dropped.
@@ -155,14 +246,17 @@ class BillingViewModel extends BaseController {
   }
 
   /// For the camera and for USB scanners, which type the code then press Enter.
-  Future<void> addByCode(String code) async {
-    if (code.trim().isEmpty) return;
+  /// The line to show for the added product, or null when nothing was added.
+  Future<String?> addByCode(String code) async {
+    if (code.trim().isEmpty) return null;
     ProductData? product = catalog.findByCode(code);
     product ??= await _lookup(code.trim());
-    if (product != null && addProduct(product)) {
-      isBillShown.value = true;
-    }
     clearSearch();
+    if (product == null || !addProduct(product)) return null;
+    return '@name added (@quantity)'.trParams({
+      'name': product.name,
+      'quantity': Quantity.format(quantityInCart(product.id)),
+    });
   }
 
   /// API calling for a code missing from the saved catalogue, e.g. a new product
@@ -174,7 +268,10 @@ class BillingViewModel extends BaseController {
       onSuccess:
           (data) => product = ProductData.fromJson(data['response']['product']),
       onError: (msg) => showError(msg: msg),
-      onNetworkError: () => showError(msg: 'No product with code $code'),
+      onNetworkError:
+          () => showError(
+            msg: 'No product with code @code'.trParams({'code': code}),
+          ),
     );
     return product;
   }
@@ -197,15 +294,56 @@ class BillingViewModel extends BaseController {
     search.value = '';
   }
 
+  bool isAboveLimit(double percent) => percent > catalog.discountLimit;
+
+  /// True until a manager has allowed the discount now on the bill.
+  bool get needsApproval {
+    final DiscountApproval? a = approval.value;
+    return isAboveLimit(discountPercent.value) &&
+        (a == null || a.isExpired || a.percent < discountPercent.value);
+  }
+
+  /// API calling for a manager's PIN, which allows a discount above the limit.
+  /// Null when accepted, otherwise the reason.
+  Future<String?> approveDiscount(
+    double percent,
+    String reason,
+    String pin,
+  ) async {
+    String? error;
+    await apiService.postRequest(
+      url: ApiUrl.approveDiscount,
+      params: {
+        'pin': pin,
+        'discount_percentage': percent,
+        if (reason.trim().isNotEmpty) 'reason': reason.trim(),
+      },
+      onSuccess: (data) {
+        approval.value = DiscountApproval.fromJson(data['response'], percent);
+        discountPercent.value = percent;
+        discountReason.value = reason.trim();
+      },
+      onError: (msg) => error = msg,
+      onNetworkError: () => error = 'Approval needs a connection. Try again.',
+      onUnavailable:
+          () => error = 'The server is busy. Wait a minute, then try again.',
+    );
+    return error;
+  }
+
   /// Null when accepted, otherwise the reason.
   String? setDiscount(double percent, String reason) {
     final double limit = catalog.discountLimit;
     if (percent < 0 || percent > 100) return 'Enter a value from 0 to 100';
     if (percent > limit) {
-      return 'Your limit as ${catalog.role.label.toLowerCase()} is ${Quantity.format((limit * 1000).round())}%';
+      return 'Your limit as @role is @percent%'.trParams({
+        'role': catalog.role.label.tr.toLowerCase(),
+        'percent': Quantity.format((limit * 1000).round()),
+      });
     }
     discountPercent.value = percent;
     discountReason.value = percent == 0 ? '' : reason.trim();
+    approval.value = null;
     return null;
   }
 
@@ -214,12 +352,15 @@ class BillingViewModel extends BaseController {
     customer.value = null;
     discountPercent.value = 0;
     discountReason.value = '';
+    approval.value = null;
     isBillShown.value = false;
+    _resetPayment();
   }
 
   // ------------------------------------------------------------ held bills
 
   Future<void> holdBill() async {
+    await _heldBillsReady;
     if (cart.isEmpty) return;
     heldBills.add(
       HeldBill(
@@ -244,6 +385,8 @@ class BillingViewModel extends BaseController {
     customer.value = bill.customer;
     discountPercent.value = bill.discountPercent;
     discountReason.value = bill.discountReason;
+    approval.value = null;
+    _resetPayment();
     isBillShown.value = true;
     await _saveHeldBills();
   }
@@ -258,11 +401,11 @@ class BillingViewModel extends BaseController {
 
   // --------------------------------------------------------------- payment
 
-  void startPayment() {
+  void _resetPayment() {
     method.value = TenderType.cash;
     isSplit.value = false;
     paymentError.value = null;
-    setCashReceived(totals.finalAmount);
+    setCashReceived(null);
     referenceController.clear();
     split.clear();
     for (final TextEditingController c in splitControllers.values) {
@@ -270,21 +413,26 @@ class BillingViewModel extends BaseController {
     }
   }
 
-  void setCashReceived(int paise) {
+  void setCashReceived(int? paise) {
     cashReceived.value = paise;
-    cashController.text = Money.input(paise);
+    cashController.text = paise == null ? '' : Money.input(paise);
+  }
+
+  /// Cash to give back, below zero when it is not enough.
+  int get change {
+    final int total = totals.finalAmount;
+    return (cashReceived.value ?? total) - total;
   }
 
   int get splitTotal => split.values.fold(0, (sum, e) => sum + e);
 
-  /// Exact amount, then the notes a customer is likely to hand over.
+  /// The notes a customer is likely to hand over for this bill.
   List<int> get cashSuggestions {
     final int total = totals.finalAmount;
     return {
-      total,
       for (final int note in [10000, 50000, 200000])
         (total + note - 1) ~/ note * note,
-    }.toList();
+    }.where((e) => e > total).toList();
   }
 
   /// Why the credit part cannot be taken, or null. The server also checks the
@@ -292,9 +440,14 @@ class BillingViewModel extends BaseController {
   String? _creditProblem(int amount) {
     final CustomerData? c = customer.value;
     if (c == null) return 'Choose a customer to sell on credit';
-    if (!c.allowsCredit) return '${c.name} has no credit limit set';
+    if (!c.allowsCredit) {
+      return '@name has no credit limit set'.trParams({'name': c.name});
+    }
     if (c.creditLimit != null && amount > c.creditLimit!) {
-      return 'This is above the ${Money.short(c.creditLimit!)} credit limit of ${c.name}';
+      return 'This is above the @amount credit limit of @name'.trParams({
+        'amount': Money.short(c.creditLimit!),
+        'name': c.name,
+      });
     }
     return null;
   }
@@ -325,8 +478,12 @@ class BillingViewModel extends BaseController {
       if (splitTotal != total) {
         error =
             splitTotal < total
-                ? '${Money.format(total - splitTotal)} still to be paid'
-                : 'The parts are ${Money.format(splitTotal - total)} more than the bill';
+                ? '@amount still to be paid'.trParams({
+                  'amount': Money.format(total - splitTotal),
+                })
+                : 'The parts are @amount more than the bill'.trParams({
+                  'amount': Money.format(splitTotal - total),
+                });
       }
     } else {
       // The server wants the bill amount, not the cash handed over.
@@ -336,11 +493,11 @@ class BillingViewModel extends BaseController {
           amount: total,
           referenceNote:
               method.value == TenderType.cash
-                  ? 'Cash received ${Money.format(cashReceived.value)}'
+                  ? 'Cash received ${Money.format(total + change)}'
                   : reference,
         ),
       ];
-      if (method.value == TenderType.cash && cashReceived.value < total) {
+      if (method.value == TenderType.cash && change < 0) {
         error = 'Cash received is less than the bill';
       }
     }
@@ -357,10 +514,22 @@ class BillingViewModel extends BaseController {
   Future<void> completeSale() async {
     if (isSaving.value || cart.isEmpty) return;
     removeUnFocusManager();
+    if (needsApproval) {
+      paymentError.value =
+          'The discount needs a manager PIN. Tap the discount.';
+      return;
+    }
     final List<SaleTenderData>? tenders = _tenders();
     if (tenders == null) return;
     isSaving.value = true;
+    try {
+      await _postSale(tenders);
+    } finally {
+      isSaving.value = false;
+    }
+  }
 
+  Future<void> _postSale(List<SaleTenderData> tenders) async {
     final TaxResult result = totals;
     final PendingSale sale = PendingSale(
       clientTxnId: _txnId,
@@ -370,7 +539,7 @@ class BillingViewModel extends BaseController {
       customerId: customer.value?.id,
       customerName: customer.value?.name ?? AppString.walkInCustomer,
       items: cart.toList(),
-      discountPercent: discountPercent.value,
+      discountPercent: _discountPercentFor(result),
       discountReason: discountReason.value,
       tenders: tenders,
       finalAmount: result.finalAmount,
@@ -378,17 +547,32 @@ class BillingViewModel extends BaseController {
 
     await apiService.postRequest(
       url: ApiUrl.sales,
-      params: sale.toSaleApi(),
+      params: {
+        ...sale.toApi(),
+        if (approval.value != null) 'approval_token': approval.value!.token,
+      },
       header: {'Idempotency-Key': sale.clientTxnId},
       onSuccess: (data) {
         _finish(SaleData.fromJson(data['response']['sale']), sale);
         sync.salesChanged.value++;
       },
-      onError: (msg) => paymentError.value = msg,
+      onError: (msg) async {
+        paymentError.value = msg;
+        if (await _updatePrices()) {
+          paymentError.value =
+              'Prices have changed since this bill was started. The bill now has the new prices. Check the total and take payment again.';
+        }
+      },
       onNetworkError: () async {
         if (tenders.any((e) => e.method == TenderType.credit)) {
           paymentError.value =
               'Credit sales need a connection. Try again, or take another payment.';
+          return;
+        }
+        // The approval would run out before the bill could be sent.
+        if (approval.value != null) {
+          paymentError.value =
+              'This discount needs a connection. Try again, or lower it to your own limit.';
           return;
         }
         try {
@@ -402,13 +586,41 @@ class BillingViewModel extends BaseController {
         _finish(_localSale(sale, result), sale);
       },
     );
-    isSaving.value = false;
+  }
+
+  /// Puts today's prices on the bill. A cashier's bill at an old price is
+  /// refused by the server. True when anything changed.
+  Future<bool> _updatePrices() async {
+    await catalog.refreshReference();
+    bool isChanged = false;
+    final List<CartItem> items = [
+      for (final CartItem item in cart)
+        if (catalog.productById(item.productId) case final ProductData p
+            when p.sellingPrice != item.unitPrice || p.taxRate != item.taxRate)
+          CartItem.fromProduct(p)..quantityMilli = item.quantityMilli
+        else
+          item,
+    ];
+    for (int i = 0; i < items.length; i++) {
+      isChanged = isChanged || !identical(items[i], cart[i]);
+    }
+    if (isChanged) cart.assignAll(items);
+    return isChanged;
   }
 
   void _finish(SaleData saved, PendingSale sale) {
     saved.customer ??= customer.value;
     catalog.reduceStock(sale.items);
-    Get.offNamed(SaleDetailView.saleDetailView, arguments: saved);
+    _countSold(sale.items);
+    final bool isCash = !isSplit.value && method.value == TenderType.cash;
+    final int cash = cashReceived.value ?? saved.finalAmount;
+    Get.toNamed(
+      SaleDetailView.saleDetailView,
+      arguments: saved,
+      parameters: {
+        SaleDetailView.changeKey: '${isCash ? cash - saved.finalAmount : 0}',
+      },
+    );
     clearBill();
   }
 
@@ -416,7 +628,7 @@ class BillingViewModel extends BaseController {
   SaleData _localSale(PendingSale sale, TaxResult r) => SaleData(
     subtotal: r.subtotal,
     discountAmount: r.discount,
-    discountPercentage: sale.discountPercent,
+    discountPercentage: discountPercent.value,
     discountReason: sale.discountReason,
     taxableAmount: r.taxable,
     cgstAmount: r.cgst,

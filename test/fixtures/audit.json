@@ -1,0 +1,385 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 15,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "stock_adjusted",
+   "entity_type": "Product",
+   "entity_id": 1,
+   "old_values": null,
+   "new_values": {
+    "reason": "Broken in store",
+    "quantity": -2
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "d7a7b3fa37483eaa70cd881c9d4e78ef683e4a9242bcc9db97ec622523d50e43",
+   "prev_hash": "8375778bd2f2fc1be63bef74244f4e077669349a25a01490bf86d763d9452883",
+   "created_at": "2026-12-25T16:35:14.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 14,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "customer_receipt",
+   "entity_type": "Payment",
+   "entity_id": 2,
+   "old_values": null,
+   "new_values": {
+    "party": "Rajesh Patel (Patel Provisions B2B)",
+    "amount": 5000,
+    "method": "cash"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "8375778bd2f2fc1be63bef74244f4e077669349a25a01490bf86d763d9452883",
+   "prev_hash": "c1a7418076bf6e9763a955f0b8e9ef5c2cd94e9f65e6244a5cbf8d5643f40ed7",
+   "created_at": "2026-12-25T16:35:14.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 13,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "supplier_payment",
+   "entity_type": "Payment",
+   "entity_id": 1,
+   "old_values": null,
+   "new_values": {
+    "party": "Amul Fresh Dairy Depot",
+    "amount": 5000,
+    "method": "upi"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "c1a7418076bf6e9763a955f0b8e9ef5c2cd94e9f65e6244a5cbf8d5643f40ed7",
+   "prev_hash": "4548c6aed00a539b3bba5102a3ecf90ad25d96674f9681c1ae4034493e6759ad",
+   "created_at": "2026-12-25T16:35:14.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 12,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "purchase_posted",
+   "entity_type": "Purchase",
+   "entity_id": 2,
+   "old_values": null,
+   "new_values": {
+    "total": 67200,
+    "invoice_number": "INV-77"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "4548c6aed00a539b3bba5102a3ecf90ad25d96674f9681c1ae4034493e6759ad",
+   "prev_hash": "158fc8f4848d07c9a5ee86df6d204637b79404fe98a7206cb26188dcf5e17c56",
+   "created_at": "2026-12-25T16:35:13.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 11,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "expense.cancelled",
+   "entity_type": "Expense",
+   "entity_id": 4,
+   "old_values": null,
+   "new_values": {
+    "reason": "Entered twice"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "158fc8f4848d07c9a5ee86df6d204637b79404fe98a7206cb26188dcf5e17c56",
+   "prev_hash": "d0dd3d843aba9a60ab22bcd943648fab501b7a2fde3033a7cab3ca0416dc86cf",
+   "created_at": "2026-12-25T16:35:13.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 10,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "expense.created",
+   "entity_type": "Expense",
+   "entity_id": 4,
+   "old_values": null,
+   "new_values": {
+    "amount": 9900,
+    "category": "Miscellaneous"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "d0dd3d843aba9a60ab22bcd943648fab501b7a2fde3033a7cab3ca0416dc86cf",
+   "prev_hash": "ffa8850d0528a7f49d2c727786664d2b22fd0db6b1adc4cc68ab9e95399b876d",
+   "created_at": "2026-12-25T16:35:12.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 9,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "expense.created",
+   "entity_type": "Expense",
+   "entity_id": 3,
+   "old_values": null,
+   "new_values": {
+    "amount": 12050,
+    "category": "Tea & Refreshments"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "ffa8850d0528a7f49d2c727786664d2b22fd0db6b1adc4cc68ab9e95399b876d",
+   "prev_hash": "3d147e352f93c1dedea62eb39a41b9806432e37401d0edc7b61773a1edf89e14",
+   "created_at": "2026-12-25T16:35:12.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 8,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": 1,
+   "event": "sale_voided",
+   "entity_type": "Sale",
+   "entity_id": 5,
+   "old_values": {
+    "status": "completed"
+   },
+   "new_values": {
+    "amount": 27500,
+    "reason": "Wrong item",
+    "invoice_number": "KR-A26-000015"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "3d147e352f93c1dedea62eb39a41b9806432e37401d0edc7b61773a1edf89e14",
+   "prev_hash": "c8c307da1c23acce0c559b9641669064a5bc71f180833a793c9623b7da1d6b03",
+   "created_at": "2026-12-25T16:35:12.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 7,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": 1,
+   "event": "sale_completed",
+   "entity_type": "Sale",
+   "entity_id": 5,
+   "old_values": null,
+   "new_values": {
+    "amount": 27500,
+    "invoice_number": "KR-A26-000015"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "c8c307da1c23acce0c559b9641669064a5bc71f180833a793c9623b7da1d6b03",
+   "prev_hash": "e73c168c5074ea41d537938861cb374696500cb30b1ba4f97b3b977ee51a42ec",
+   "created_at": "2026-12-25T16:35:12.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 6,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "sale_returned",
+   "entity_type": "SaleReturn",
+   "entity_id": 1,
+   "old_values": null,
+   "new_values": {
+    "refund_amount": 27500,
+    "credit_note_number": "KR-RA26-00002"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "e73c168c5074ea41d537938861cb374696500cb30b1ba4f97b3b977ee51a42ec",
+   "prev_hash": "24960697b7bc43cdf32a79c3dc14f563d9f346dd67d9d6dde0f90ac55d51a1e6",
+   "created_at": "2026-12-25T16:35:11.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 5,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": 1,
+   "event": "sale_completed",
+   "entity_type": "Sale",
+   "entity_id": 4,
+   "old_values": null,
+   "new_values": {
+    "amount": 27500,
+    "invoice_number": "KR-A26-000014"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "24960697b7bc43cdf32a79c3dc14f563d9f346dd67d9d6dde0f90ac55d51a1e6",
+   "prev_hash": "5e5d7c21ba5565a40dd473f26579b1c5f85f40608b98f47444841fa1e29e89cb",
+   "created_at": "2026-12-25T16:35:11.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": 1,
+   "event": "sale_completed",
+   "entity_type": "Sale",
+   "entity_id": 3,
+   "old_values": null,
+   "new_values": {
+    "amount": 82500,
+    "invoice_number": "KR-A26-000013"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "5e5d7c21ba5565a40dd473f26579b1c5f85f40608b98f47444841fa1e29e89cb",
+   "prev_hash": "5bce3c994edb9cdcbb82df698e7210518a846dc8b5be602c09c2e1c4488890ef",
+   "created_at": "2026-12-25T16:35:11.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": 1,
+   "event": "shift_opened",
+   "entity_type": "Shift",
+   "entity_id": 2,
+   "old_values": null,
+   "new_values": {
+    "opening_cash": 50000
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "5bce3c994edb9cdcbb82df698e7210518a846dc8b5be602c09c2e1c4488890ef",
+   "prev_hash": "2566636795531e6469de9ee04861252b0bcec480001580759838923e5c41c233",
+   "created_at": "2026-12-25T16:35:11.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "api.auth_token_issued",
+   "entity_type": "User",
+   "entity_id": 1,
+   "old_values": null,
+   "new_values": {
+    "ip": "127.0.0.1",
+    "device_name": "t"
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "hash": "2566636795531e6469de9ee04861252b0bcec480001580759838923e5c41c233",
+   "prev_hash": "65dbf8af81ccf665bda29df59ea7bc1c50765e6682e7cf9ed5271156fe635db8",
+   "created_at": "2026-12-25T16:35:10.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  },
+  {
+   "id": 1,
+   "shop_id": 1,
+   "user_id": 1,
+   "device_id": null,
+   "event": "system.database_seeded",
+   "entity_type": "Shop",
+   "entity_id": 1,
+   "old_values": null,
+   "new_values": {
+    "gstin": "24AAAAA0000A1Z5",
+    "shop_name": "Apna Kirana & Supermarket",
+    "seeded_users_count": 4,
+    "seeded_products_count": 19
+   },
+   "ip_address": "127.0.0.1",
+   "user_agent": "Symfony",
+   "hash": "65dbf8af81ccf665bda29df59ea7bc1c50765e6682e7cf9ed5271156fe635db8",
+   "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "created_at": "2026-12-25T16:35:09.000000Z",
+   "user": {
+    "id": 1,
+    "name": "Retail Shop Owner"
+   }
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8123/api/v1/audit?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8123/api/v1/audit?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8123/api/v1/audit?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8123/api/v1/audit",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 15,
+ "total": 15
+}

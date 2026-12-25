@@ -3,8 +3,19 @@ import 'package:get/get.dart';
 import 'package:retail_shop/api/api_service.dart';
 import 'package:retail_shop/enum/api_status_type.dart';
 import 'package:retail_shop/util/app_constant.dart';
+import 'package:retail_shop/util/json_parse.dart';
 
 typedef PageResult<T> = ({List<T> data, int lastPage, int total});
+
+/// Reads a Laravel paginator whose rows are made by [fromJson].
+PageResult<T> parsePage<T>(
+  Map<String, dynamic> json,
+  T Function(Map<String, dynamic>) fromJson,
+) => (
+  data: parseList(json['data'], fromJson),
+  lastPage: parseInt(json['last_page']) ?? 1,
+  total: parseInt(json['total']) ?? 0,
+);
 
 /// Loads a paginated endpoint page by page as the list is scrolled.
 class PagedLoader<T> {
@@ -13,6 +24,8 @@ class PagedLoader<T> {
     required this.parse,
     this.query,
     this.offlineData,
+    this.keep,
+    this.isPast,
   }) {
     scrollController.addListener(() {
       if (scrollController.position.extentAfter < 400) loadMore();
@@ -23,8 +36,15 @@ class PagedLoader<T> {
   final PageResult<T> Function(Map<String, dynamic> json) parse;
   final Map<String, dynamic> Function()? query;
 
-  /// Saved data to show when the server cannot be reached.
-  final List<T> Function()? offlineData;
+  /// Saved data to show when the server cannot be reached. Null for none.
+  final List<T>? Function()? offlineData;
+
+  /// Leaves out rows the server cannot filter by itself. Pages are read until a
+  /// few rows are found, or until [isPast] says that no later page has any.
+  final bool Function(T row)? keep;
+  final bool Function(List<T> page)? isPast;
+
+  static const int _fewRows = 10;
 
   final ScrollController scrollController = ScrollController();
   final Rx<ApiStatus<List<T>>> status = ApiStatus(data: <T>[]).obs;
@@ -36,6 +56,14 @@ class PagedLoader<T> {
 
   /// A slow reply to an earlier search must not replace a newer one.
   int _requestId = 0;
+
+  bool get hasMore => _page < _lastPage;
+
+  /// For another filter: the rows on screen do not belong to it.
+  Future<void> restart() {
+    status.value = ApiStatus(data: []);
+    return reload();
+  }
 
   Future<void> reload() async {
     status.value.apiStatusType = ApiStatusType.loading;
@@ -57,7 +85,8 @@ class PagedLoader<T> {
     if (id == _requestId) isLoadingMore.value = false;
   }
 
-  Future<void> _fetch(int page, int id) async {
+  Future<void> _fetch(int page, int id, [int found = 0]) async {
+    bool isShort = false;
     await apiService.getRequest(
       url: url,
       query: {'page': page, 'per_page': Global.pageSize, ...?query?.call()},
@@ -65,12 +94,21 @@ class PagedLoader<T> {
         if (id != _requestId) return;
         final PageResult<T> result = parse(data['response']);
         _page = page;
-        _lastPage = result.lastPage;
+        final bool isEnd = isPast?.call(result.data) ?? false;
+        _lastPage = isEnd ? page : result.lastPage;
+        final bool Function(T row)? isKept = keep;
+        final List<T> rows =
+            isKept == null ? result.data : result.data.where(isKept).toList();
+        found += rows.length;
+        isShort = isKept != null && found < _fewRows && hasMore;
         total.value = result.total;
         isOfflineData.value = false;
         status.value = ApiStatus(
-          data:
-              page == 1 ? result.data : [...status.value.data, ...result.data],
+          data: page == 1 ? rows : [...status.value.data, ...rows],
+          apiStatusType:
+              isShort && !isLoadingMore.value
+                  ? ApiStatusType.loading
+                  : ApiStatusType.none,
         );
       },
       onError: (msg) => _failed(msg, page, id),
@@ -84,11 +122,12 @@ class PagedLoader<T> {
         status.value = ApiStatus(data: saved);
       },
     );
+    if (isShort && id == _requestId) await _fetch(page + 1, id, found);
   }
 
   void _failed(String msg, int page, int id) {
     // A failed later page keeps the list; scrolling tries it again.
-    if (id != _requestId || page > 1) return;
+    if (id != _requestId || page > 1 && !status.value.isLoading) return;
     status.value = ApiStatus(
       data: [],
       apiStatusType: ApiStatusType.error,

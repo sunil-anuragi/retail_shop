@@ -25,7 +25,7 @@ class BaseController extends GetxController {
         style: const TextStyle(
           color: AppColors.whiteColor,
           fontWeight: FontWeight.w500,
-          fontSize: 14,
+          fontSize: AppFontSize.small,
         ),
       ),
       icon: Icon(icon, color: AppColors.whiteColor),
@@ -38,6 +38,9 @@ class BaseController extends GetxController {
       animationDuration: const Duration(milliseconds: 250),
     );
   }
+
+  /// Get.back() would only close a message that is still on screen.
+  void closeScreen([Object? result]) => Get.key.currentState?.pop(result);
 
   void removeUnFocusManager() => FocusManager.instance.primaryFocus?.unfocus();
 }

@@ -1,0 +1,77 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 2,
+   "shop_id": 1,
+   "name": "Amul Fresh Dairy Depot",
+   "phone": "079-26558899",
+   "address": "Amul Dairy Hub, Mithakhali Cross Roads, Ahmedabad, Gujarat",
+   "gstin": "24AAAAG9988C1ZR",
+   "state_code": "24",
+   "opening_balance": 1200000,
+   "is_active": true,
+   "created_at": "2026-12-25T16:35:09.000000Z",
+   "updated_at": "2026-12-25T16:35:09.000000Z",
+   "current_balance": 1200000
+  },
+  {
+   "id": 1,
+   "shop_id": 1,
+   "name": "Gujarat FMCG Wholesale Distributors",
+   "phone": "079-22114455",
+   "address": "Plot 45, GIDC Vatva Phase II, Ahmedabad, Gujarat 382445",
+   "gstin": "24AABCG1122D1ZV",
+   "state_code": "24",
+   "opening_balance": 3500000,
+   "is_active": true,
+   "created_at": "2026-12-25T16:35:09.000000Z",
+   "updated_at": "2026-12-25T16:35:09.000000Z",
+   "current_balance": 3500000
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "name": "Hindustan Consumer Logistics",
+   "phone": "079-27883344",
+   "address": "Survey 102, Changodar Industrial Estate, Ahmedabad, Gujarat",
+   "gstin": "24AAACH5544B1ZS",
+   "state_code": "24",
+   "opening_balance": 0,
+   "is_active": true,
+   "created_at": "2026-12-25T16:35:09.000000Z",
+   "updated_at": "2026-12-25T16:35:09.000000Z",
+   "current_balance": 0
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8123/api/v1/suppliers?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8123/api/v1/suppliers?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8123/api/v1/suppliers?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8123/api/v1/suppliers",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 3,
+ "total": 3
+}

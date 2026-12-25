@@ -49,12 +49,32 @@ class ApiService {
     required ApiSuccess onSuccess,
     required ApiError onError,
     ApiNetworkError? onNetworkError,
+    ApiNetworkError? onUnavailable,
   }) => _send(
     () => _dio.post(url, data: params ?? {}, options: _options(header)),
     onSuccess,
     onError,
     onNetworkError,
+    onUnavailable,
   );
+
+  Future<void> putRequest({
+    required String url,
+    Map<String, dynamic>? params,
+    Map<String, dynamic>? header,
+    required ApiSuccess onSuccess,
+    required ApiError onError,
+    ApiNetworkError? onNetworkError,
+  }) => _send(
+    () => _dio.put(url, data: params ?? {}, options: _options(header)),
+    onSuccess,
+    onError,
+    onNetworkError,
+  );
+
+  /// Timed out, too many requests, or down for a restart: the same request can
+  /// work later. Goes to `onUnavailable` where one is given, else `onError`.
+  static const Set<int> _temporaryStatus = {408, 429, 502, 503, 504};
 
   Options _options(Map<String, dynamic>? header) {
     _dio.options.baseUrl = ApiUrl.baseUrl;
@@ -76,8 +96,9 @@ class ApiService {
     Future<Response> Function() request,
     ApiSuccess onSuccess,
     ApiError onError,
-    ApiNetworkError? onNetworkError,
-  ) async {
+    ApiNetworkError? onNetworkError, [
+    ApiNetworkError? onUnavailable,
+  ]) async {
     final Response response;
     try {
       response = await request();
@@ -89,6 +110,9 @@ class ApiService {
         } else {
           await onError(AppString.noConnection);
         }
+      } else if (onUnavailable != null &&
+          _temporaryStatus.contains(failed.statusCode)) {
+        await onUnavailable();
       } else if (failed.statusCode != 401 ||
           e.requestOptions.path == ApiUrl.login) {
         await onError(errorFrom(failed));
@@ -116,7 +140,7 @@ class ApiService {
       if (errors is Map && errors.isNotEmpty) {
         return errors.values
             .expand((e) => e is Iterable ? e : [e])
-            .map((e) => '$e')
+            .map((e) => '$e'.tr)
             .join('\n');
       }
       if (response.statusCode == 404 &&
@@ -124,7 +148,7 @@ class ApiService {
         return 'This record was not found.';
       }
       final dynamic message = body['message'] ?? body['error'];
-      if (message != null) return '$message';
+      if (message != null) return '$message'.tr;
     }
     return 'Something went wrong';
   }

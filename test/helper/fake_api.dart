@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:retail_shop/api/api_service.dart';
+import 'package:retail_shop/api/logging_dio_interceptor.dart';
 
 /// A response captured from the real backend.
 Map<String, dynamic> fixture(String name) =>
@@ -19,6 +20,7 @@ class FakeApi implements HttpClientAdapter {
 
   FakeApi() {
     ApiService.client.httpClientAdapter = this;
+    LoggingDioInterceptor.isLogging = false;
   }
 
   void on(String method, String path, Object? body, {int status = 200}) =>

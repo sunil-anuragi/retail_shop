@@ -92,7 +92,7 @@ class CustomerViewModel extends BaseController {
         final CustomerData customer = CustomerData.fromJson(data['response']);
         catalog.addCustomer(customer);
         customers.reload();
-        Get.back(result: customer);
+        closeScreen(customer);
         showSnack(msg: 'Customer added');
       },
       onError: (msg) => showError(msg: msg),

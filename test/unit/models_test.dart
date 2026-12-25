@@ -69,7 +69,7 @@ void main() {
     );
 
     test('sends the fields the API accepts', () {
-      final body = sale.toSaleApi();
+      final body = sale.toApi();
       expect(body['client_txn_id'], 'txn-1');
       expect(body['counter_code'], 'B');
       expect(body['customer_id'], 4);
@@ -86,7 +86,7 @@ void main() {
     });
 
     test('survives being saved and read back', () {
-      expect(PendingSale.fromJson(sale.toJson()).toSaleApi(), sale.toSaleApi());
+      expect(PendingSale.fromJson(sale.toJson()).toApi(), sale.toApi());
     });
   });
 
@@ -130,5 +130,37 @@ void main() {
       expect(text(500, {'message': 'SQLSTATE[42]'}), isNot(contains('SQL')));
       expect(text(502, '<html>'), startsWith('The server had a problem'));
     });
+  });
+
+  test('a barcode wins over the SKU of another product', () {
+    final r = ReferenceModel(
+      products: [
+        ProductData(id: 1, name: 'A', sku: 'X1'),
+        ProductData(id: 2, name: 'B', sku: 'B2', barcodes: ['x1']),
+      ],
+    );
+    expect(r.productsByCode['x1']?.id, 2);
+    expect(r.productsByCode['b2']?.id, 2);
+    expect(r.productsById[1]?.name, 'A');
+  });
+
+  test('settings are read the way the server reads them', () {
+    const s = ShopSettings({
+      'discount_limit_cashier_pct': '7.5',
+      'round_off_enabled': 'false',
+      'allow_negative_stock': '1',
+    });
+    expect(s.cashierDiscountLimit, 7.5);
+    expect(s.roundOffEnabled, isFalse);
+    expect(s.allowNegativeStock, isTrue);
+    expect(const ShopSettings({}).roundOffEnabled, isTrue);
+  });
+
+  test('an offline bill shows the time it was made', () {
+    final sale = SaleData.fromJson({
+      'client_created_at': '2026-12-24T10:00:00.000000Z',
+      'created_at': '2026-12-25T09:00:00.000000Z',
+    });
+    expect(sale.createdAt?.toUtc(), DateTime.utc(2026, 12, 24, 10));
   });
 }
