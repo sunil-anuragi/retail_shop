@@ -1,0 +1,28 @@
+{
+ "user": {
+  "id": 1,
+  "name": "Retail Shop Owner",
+  "email": "ratailshop@yopmail.com",
+  "role": "owner"
+ },
+ "shop": {
+  "id": 1,
+  "name": "Apna Kirana & Supermarket",
+  "legal_name": "Apna Kirana Private Limited",
+  "gstin": "24AAAAA0000A1Z5",
+  "state_code": "24",
+  "phone": "+91 98765 43210",
+  "email": "ratailshop@yopmail.com",
+  "address": "Shop 12-14, City Commercial Complex, Near Station Road, Ahmedabad, Gujarat 380001",
+  "logo_path": null,
+  "created_at": "2026-12-25T12:53:29.000000Z",
+  "updated_at": "2026-12-25T12:53:29.000000Z",
+  "pivot": {
+   "user_id": 1,
+   "shop_id": 1,
+   "role": "owner",
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  }
+ }
+}

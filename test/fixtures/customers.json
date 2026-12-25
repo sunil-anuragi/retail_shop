@@ -1,0 +1,95 @@
+{
+ "current_page": 1,
+ "data": [
+  {
+   "id": 1,
+   "shop_id": 1,
+   "name": "Walk-in Customer",
+   "phone": null,
+   "address": "Store Counter",
+   "gstin": null,
+   "state_code": "24",
+   "credit_limit": 0,
+   "opening_balance": 0,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "name": "Rajesh Patel (Patel Provisions B2B)",
+   "phone": "9825012345",
+   "address": "Shop 4, Sabarmati Wholesale Market, Ahmedabad, Gujarat",
+   "gstin": "24ABCDE1234F1Z5",
+   "state_code": "24",
+   "credit_limit": 5000000,
+   "opening_balance": 1250000,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "name": "Amit Verma",
+   "phone": "9879544332",
+   "address": "Flat 12, Green Acres Apartment, Satellite, Ahmedabad",
+   "gstin": null,
+   "state_code": "24",
+   "credit_limit": 500000,
+   "opening_balance": 0,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "name": "Sunita Sharma",
+   "phone": "9898011223",
+   "address": "B-402, Shivalik Residency, Navrangpura, Ahmedabad",
+   "gstin": null,
+   "state_code": "24",
+   "credit_limit": 1000000,
+   "opening_balance": 150000,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  }
+ ],
+ "first_page_url": "http://127.0.0.1:8003/api/v1/customers?page=1",
+ "from": 1,
+ "last_page": 1,
+ "last_page_url": "http://127.0.0.1:8003/api/v1/customers?page=1",
+ "links": [
+  {
+   "url": null,
+   "label": "&laquo; Previous",
+   "page": null,
+   "active": false
+  },
+  {
+   "url": "http://127.0.0.1:8003/api/v1/customers?page=1",
+   "label": "1",
+   "page": 1,
+   "active": true
+  },
+  {
+   "url": null,
+   "label": "Next &raquo;",
+   "page": null,
+   "active": false
+  }
+ ],
+ "next_page_url": null,
+ "path": "http://127.0.0.1:8003/api/v1/customers",
+ "per_page": 25,
+ "prev_page_url": null,
+ "to": 4,
+ "total": 4
+}

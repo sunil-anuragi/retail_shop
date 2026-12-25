@@ -1,0 +1,16 @@
+{
+ "token_type": "Bearer",
+ "access_token": "test-token",
+ "user": {
+  "id": 1,
+  "name": "Retail Shop Owner",
+  "email": "ratailshop@yopmail.com",
+  "role": "owner"
+ },
+ "shop": {
+  "id": 1,
+  "name": "Apna Kirana & Supermarket",
+  "gstin": "24AAAAA0000A1Z5",
+  "state_code": "24"
+ }
+}

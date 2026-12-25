@@ -1,0 +1,71 @@
+{
+ "message": "Sale already processed (idempotent replay).",
+ "sale": {
+  "id": 3,
+  "shop_id": 1,
+  "user_id": 1,
+  "device_id": 1,
+  "shift_id": 1,
+  "customer_id": null,
+  "invoice_number": "KR-A26-000013",
+  "series": "KR",
+  "fy": "26",
+  "seq": 13,
+  "subtotal": 27500,
+  "discount_amount": 0,
+  "discount_percentage": "0.00",
+  "discount_reason": null,
+  "approval_id": null,
+  "taxable_amount": 24554,
+  "cgst_amount": 1473,
+  "sgst_amount": 1473,
+  "igst_amount": 0,
+  "round_off": 0,
+  "final_amount": 27500,
+  "gst_scheme": "regular",
+  "price_mode": "inclusive",
+  "place_of_supply": "24",
+  "status": "completed",
+  "void_reason": null,
+  "voided_by": null,
+  "voided_at": null,
+  "client_txn_id": "d986b506-8ead-4f98-ba66-b72348171a2b",
+  "client_created_at": "2026-12-25T12:54:01.000000Z",
+  "business_date": "2026-12-25T00:00:00.000000Z",
+  "created_at": "2026-12-25T12:54:01.000000Z",
+  "updated_at": "2026-12-25T12:54:01.000000Z",
+  "items": [
+   {
+    "id": 6,
+    "sale_id": 3,
+    "product_id": 1,
+    "product_name": "Amul Butter 500g",
+    "hsn_sac": "0402",
+    "unit_code": "pcs",
+    "quantity": "1.000",
+    "unit_price": 27500,
+    "discount_amount": 0,
+    "taxable_amount": 24554,
+    "tax_rate": "12.00",
+    "cgst_amount": 1473,
+    "sgst_amount": 1473,
+    "igst_amount": 0,
+    "total_amount": 27500,
+    "cost_snapshot": 24000,
+    "created_at": "2026-12-25T12:54:01.000000Z",
+    "updated_at": "2026-12-25T12:54:01.000000Z"
+   }
+  ],
+  "tenders": [
+   {
+    "id": 4,
+    "sale_id": 3,
+    "method": "cash",
+    "amount": 27500,
+    "reference_note": null,
+    "created_at": "2026-12-25T12:54:01.000000Z",
+    "updated_at": "2026-12-25T12:54:01.000000Z"
+   }
+  ]
+ }
+}

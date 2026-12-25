@@ -1,0 +1,1243 @@
+{
+ "synced_at": "2026-12-25T12:54:01+00:00",
+ "shop": {
+  "id": 1,
+  "name": "Apna Kirana & Supermarket",
+  "legal_name": "Apna Kirana Private Limited",
+  "gstin": "24AAAAA0000A1Z5",
+  "state_code": "24",
+  "phone": "+91 98765 43210",
+  "email": "ratailshop@yopmail.com",
+  "address": "Shop 12-14, City Commercial Complex, Near Station Road, Ahmedabad, Gujarat 380001",
+  "logo_path": null,
+  "created_at": "2026-12-25T12:53:29.000000Z",
+  "updated_at": "2026-12-25T12:53:29.000000Z"
+ },
+ "settings": {
+  "allow_negative_stock": "false",
+  "discount_limit_cashier_pct": "5",
+  "discount_limit_manager_pct": "20",
+  "gst_scheme": "regular",
+  "invoice_prefix": "KR",
+  "price_mode": "inclusive",
+  "receipt_footer": "Thank you for shopping with us!\nExchange within 7 days with bill.",
+  "receipt_header": "Apna Kirana & Supermarket\nTax Invoice / Cash Memo",
+  "round_off_enabled": "true",
+  "thermal_printer_width": "80mm"
+ },
+ "categories": [
+  {
+   "id": 1,
+   "shop_id": 1,
+   "name": "Dairy & Bakery",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "name": "Grains & Pulses",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 5,
+   "shop_id": 1,
+   "name": "Household & Cleaning",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "name": "Personal Care & Hygiene",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "name": "Snacks & Beverages",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 6,
+   "shop_id": 1,
+   "name": "Spices & Condiments",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  }
+ ],
+ "units": [
+  {
+   "id": 3,
+   "shop_id": 1,
+   "name": "Gram",
+   "code": "g",
+   "allow_fractional": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "name": "Kilogram",
+   "code": "kg",
+   "allow_fractional": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "name": "Liter",
+   "code": "l",
+   "allow_fractional": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 1,
+   "shop_id": 1,
+   "name": "Pieces",
+   "code": "pcs",
+   "allow_fractional": false,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 5,
+   "shop_id": 1,
+   "name": "Packet",
+   "code": "pkt",
+   "allow_fractional": false,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  }
+ ],
+ "tax_categories": [
+  {
+   "id": 1,
+   "shop_id": 1,
+   "name": "GST 0% (Exempt)",
+   "rate": "0.00",
+   "hsn_sac": "0000",
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "name": "GST 5% (Essentials/Groceries)",
+   "rate": "5.00",
+   "hsn_sac": "1006",
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "name": "GST 12% (Packaged Foods/Dairy)",
+   "rate": "12.00",
+   "hsn_sac": "0402",
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "name": "GST 18% (Personal/Household Care)",
+   "rate": "18.00",
+   "hsn_sac": "3401",
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 5,
+   "shop_id": 1,
+   "name": "GST 28% (Aerated/Luxury)",
+   "rate": "28.00",
+   "hsn_sac": "2202",
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "shop_id": 1,
+   "category_id": 1,
+   "unit_id": 1,
+   "tax_category_id": 3,
+   "name": "Amul Butter 500g",
+   "sku": "DAI-001",
+   "hsn_sac": "0402",
+   "selling_price": 27500,
+   "purchase_cost": 24000,
+   "last_purchase_cost": 24000,
+   "reorder_level": "10.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 3,
+    "shop_id": 1,
+    "name": "GST 12% (Packaged Foods/Dairy)",
+    "rate": "12.00",
+    "hsn_sac": "0402",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 1,
+    "shop_id": 1,
+    "product_id": 1,
+    "quantity": "45.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 1,
+     "shop_id": 1,
+     "product_id": 1,
+     "barcode": "8901262010053",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "category_id": 1,
+   "unit_id": 1,
+   "tax_category_id": 1,
+   "name": "Amul Taaza Homogenised Toned Milk 1L",
+   "sku": "DAI-002",
+   "hsn_sac": "0401",
+   "selling_price": 7200,
+   "purchase_cost": 6400,
+   "last_purchase_cost": 6400,
+   "reorder_level": "15.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "GST 0% (Exempt)",
+    "rate": "0.00",
+    "hsn_sac": "0000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 2,
+    "shop_id": 1,
+    "product_id": 2,
+    "quantity": "60.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 2,
+     "shop_id": 1,
+     "product_id": 2,
+     "barcode": "8901262020021",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "category_id": 1,
+   "unit_id": 1,
+   "tax_category_id": 3,
+   "name": "Amul Cheese Slices 200g (10 Slices)",
+   "sku": "DAI-003",
+   "hsn_sac": "0406",
+   "selling_price": 14000,
+   "purchase_cost": 12000,
+   "last_purchase_cost": 12000,
+   "reorder_level": "8.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 3,
+    "shop_id": 1,
+    "name": "GST 12% (Packaged Foods/Dairy)",
+    "rate": "12.00",
+    "hsn_sac": "0402",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 3,
+    "shop_id": 1,
+    "product_id": 3,
+    "quantity": "30.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 3,
+     "shop_id": 1,
+     "product_id": 3,
+     "barcode": "8901262030013",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "category_id": 2,
+   "unit_id": 1,
+   "tax_category_id": 1,
+   "name": "Tata Salt Vacuum Evaporated 1kg",
+   "sku": "GRO-001",
+   "hsn_sac": "2501",
+   "selling_price": 2800,
+   "purchase_cost": 2200,
+   "last_purchase_cost": 2200,
+   "reorder_level": "25.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "GST 0% (Exempt)",
+    "rate": "0.00",
+    "hsn_sac": "0000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 4,
+    "shop_id": 1,
+    "product_id": 4,
+    "quantity": "120.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 4,
+     "shop_id": 1,
+     "product_id": 4,
+     "barcode": "8904004400010",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "shop_id": 1,
+   "category_id": 2,
+   "unit_id": 1,
+   "tax_category_id": 2,
+   "name": "Aashirvaad Shudh Chakki Whole Wheat Atta 5kg",
+   "sku": "GRO-002",
+   "hsn_sac": "1101",
+   "selling_price": 26500,
+   "purchase_cost": 23000,
+   "last_purchase_cost": 23000,
+   "reorder_level": "10.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "GST 5% (Essentials/Groceries)",
+    "rate": "5.00",
+    "hsn_sac": "1006",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 5,
+    "shop_id": 1,
+    "product_id": 5,
+    "quantity": "35.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 5,
+     "shop_id": 1,
+     "product_id": 5,
+     "barcode": "8901725132034",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "shop_id": 1,
+   "category_id": 2,
+   "unit_id": 1,
+   "tax_category_id": 2,
+   "name": "India Gate Basmati Rice Rozzana 1kg",
+   "sku": "GRO-003",
+   "hsn_sac": "1006",
+   "selling_price": 12500,
+   "purchase_cost": 10200,
+   "last_purchase_cost": 10200,
+   "reorder_level": "15.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "GST 5% (Essentials/Groceries)",
+    "rate": "5.00",
+    "hsn_sac": "1006",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 6,
+    "shop_id": 1,
+    "product_id": 6,
+    "quantity": "50.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 6,
+     "shop_id": 1,
+     "product_id": 6,
+     "barcode": "8906001020215",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "shop_id": 1,
+   "category_id": 2,
+   "unit_id": 1,
+   "tax_category_id": 2,
+   "name": "Fortune Sunlite Refined Sunflower Oil 1L Pouch",
+   "sku": "GRO-004",
+   "hsn_sac": "1512",
+   "selling_price": 14500,
+   "purchase_cost": 12600,
+   "last_purchase_cost": 12600,
+   "reorder_level": "12.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "GST 5% (Essentials/Groceries)",
+    "rate": "5.00",
+    "hsn_sac": "1006",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 7,
+    "shop_id": 1,
+    "product_id": 7,
+    "quantity": "60.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 7,
+     "shop_id": 1,
+     "product_id": 7,
+     "barcode": "8906007280019",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "shop_id": 1,
+   "category_id": 3,
+   "unit_id": 1,
+   "tax_category_id": 3,
+   "name": "Maggi 2-Minute Masala Instant Noodles 280g (4-Pack)",
+   "sku": "SNK-001",
+   "hsn_sac": "1902",
+   "selling_price": 6000,
+   "purchase_cost": 5000,
+   "last_purchase_cost": 5000,
+   "reorder_level": "20.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 3,
+    "shop_id": 1,
+    "name": "GST 12% (Packaged Foods/Dairy)",
+    "rate": "12.00",
+    "hsn_sac": "0402",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 8,
+    "shop_id": 1,
+    "product_id": 8,
+    "quantity": "90.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 8,
+     "shop_id": 1,
+     "product_id": 8,
+     "barcode": "8901058852416",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "shop_id": 1,
+   "category_id": 3,
+   "unit_id": 1,
+   "tax_category_id": 4,
+   "name": "Parle-G Gold Glucose Biscuits 250g",
+   "sku": "SNK-002",
+   "hsn_sac": "1905",
+   "selling_price": 3000,
+   "purchase_cost": 2400,
+   "last_purchase_cost": 2400,
+   "reorder_level": "30.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 4,
+    "shop_id": 1,
+    "name": "GST 18% (Personal/Household Care)",
+    "rate": "18.00",
+    "hsn_sac": "3401",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 9,
+    "shop_id": 1,
+    "product_id": 9,
+    "quantity": "150.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 9,
+     "shop_id": 1,
+     "product_id": 9,
+     "barcode": "8901719101039",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "shop_id": 1,
+   "category_id": 3,
+   "unit_id": 1,
+   "tax_category_id": 4,
+   "name": "Britannia Good Day Butter Cookies 200g",
+   "sku": "SNK-003",
+   "hsn_sac": "1905",
+   "selling_price": 4000,
+   "purchase_cost": 3200,
+   "last_purchase_cost": 3200,
+   "reorder_level": "20.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 4,
+    "shop_id": 1,
+    "name": "GST 18% (Personal/Household Care)",
+    "rate": "18.00",
+    "hsn_sac": "3401",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 10,
+    "shop_id": 1,
+    "product_id": 10,
+    "quantity": "80.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 10,
+     "shop_id": 1,
+     "product_id": 10,
+     "barcode": "8901063012119",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "shop_id": 1,
+   "category_id": 3,
+   "unit_id": 1,
+   "tax_category_id": 5,
+   "name": "Coca-Cola Original Taste 750ml Bottle",
+   "sku": "BEV-001",
+   "hsn_sac": "2202",
+   "selling_price": 4500,
+   "purchase_cost": 3600,
+   "last_purchase_cost": 3600,
+   "reorder_level": "15.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 5,
+    "shop_id": 1,
+    "name": "GST 28% (Aerated/Luxury)",
+    "rate": "28.00",
+    "hsn_sac": "2202",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 11,
+    "shop_id": 1,
+    "product_id": 11,
+    "quantity": "40.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 11,
+     "shop_id": 1,
+     "product_id": 11,
+     "barcode": "8901764012236",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "shop_id": 1,
+   "category_id": 3,
+   "unit_id": 1,
+   "tax_category_id": 2,
+   "name": "Brooke Bond Red Label Strong Blend Tea 500g",
+   "sku": "BEV-002",
+   "hsn_sac": "0902",
+   "selling_price": 29000,
+   "purchase_cost": 24800,
+   "last_purchase_cost": 24800,
+   "reorder_level": "10.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "GST 5% (Essentials/Groceries)",
+    "rate": "5.00",
+    "hsn_sac": "1006",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 12,
+    "shop_id": 1,
+    "product_id": 12,
+    "quantity": "35.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 12,
+     "shop_id": 1,
+     "product_id": 12,
+     "barcode": "8901030383181",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "shop_id": 1,
+   "category_id": 4,
+   "unit_id": 1,
+   "tax_category_id": 4,
+   "name": "Dettol Original Germ Protection Bathing Soap 125g",
+   "sku": "PER-001",
+   "hsn_sac": "3401",
+   "selling_price": 5500,
+   "purchase_cost": 4400,
+   "last_purchase_cost": 4400,
+   "reorder_level": "20.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 4,
+    "shop_id": 1,
+    "name": "GST 18% (Personal/Household Care)",
+    "rate": "18.00",
+    "hsn_sac": "3401",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 13,
+    "shop_id": 1,
+    "product_id": 13,
+    "quantity": "70.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 13,
+     "shop_id": 1,
+     "product_id": 13,
+     "barcode": "8901396112104",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "shop_id": 1,
+   "category_id": 4,
+   "unit_id": 1,
+   "tax_category_id": 4,
+   "name": "Colgate Strong Teeth Dental Cream Toothpaste 200g",
+   "sku": "PER-002",
+   "hsn_sac": "3306",
+   "selling_price": 11500,
+   "purchase_cost": 9500,
+   "last_purchase_cost": 9500,
+   "reorder_level": "12.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 4,
+    "shop_id": 1,
+    "name": "GST 18% (Personal/Household Care)",
+    "rate": "18.00",
+    "hsn_sac": "3401",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 14,
+    "shop_id": 1,
+    "product_id": 14,
+    "quantity": "50.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 14,
+     "shop_id": 1,
+     "product_id": 14,
+     "barcode": "8901314010529",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "shop_id": 1,
+   "category_id": 5,
+   "unit_id": 1,
+   "tax_category_id": 4,
+   "name": "Surf Excel Easy Wash Detergent Powder 1kg",
+   "sku": "HOU-001",
+   "hsn_sac": "3402",
+   "selling_price": 15000,
+   "purchase_cost": 12400,
+   "last_purchase_cost": 12400,
+   "reorder_level": "15.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 4,
+    "shop_id": 1,
+    "name": "GST 18% (Personal/Household Care)",
+    "rate": "18.00",
+    "hsn_sac": "3401",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 15,
+    "shop_id": 1,
+    "product_id": 15,
+    "quantity": "45.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 15,
+     "shop_id": 1,
+     "product_id": 15,
+     "barcode": "8901030704382",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "shop_id": 1,
+   "category_id": 5,
+   "unit_id": 1,
+   "tax_category_id": 4,
+   "name": "Vim Lemon Dishwash Bar 300g with Tub",
+   "sku": "HOU-002",
+   "hsn_sac": "3402",
+   "selling_price": 3500,
+   "purchase_cost": 2800,
+   "last_purchase_cost": 2800,
+   "reorder_level": "20.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 4,
+    "shop_id": 1,
+    "name": "GST 18% (Personal/Household Care)",
+    "rate": "18.00",
+    "hsn_sac": "3401",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 16,
+    "shop_id": 1,
+    "product_id": 16,
+    "quantity": "65.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 16,
+     "shop_id": 1,
+     "product_id": 16,
+     "barcode": "8901030777126",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "shop_id": 1,
+   "category_id": 2,
+   "unit_id": 2,
+   "tax_category_id": 1,
+   "name": "Loose Toor Dal (Desi Unpolished) per kg",
+   "sku": "GRA-001",
+   "hsn_sac": "0713",
+   "selling_price": 16000,
+   "purchase_cost": 13400,
+   "last_purchase_cost": 13400,
+   "reorder_level": "20.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "GST 0% (Exempt)",
+    "rate": "0.00",
+    "hsn_sac": "0000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "Kilogram",
+    "code": "kg",
+    "allow_fractional": true,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 17,
+    "shop_id": 1,
+    "product_id": 17,
+    "quantity": "85.500",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 17,
+     "shop_id": 1,
+     "product_id": 17,
+     "barcode": "2000000000018",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "shop_id": 1,
+   "category_id": 2,
+   "unit_id": 2,
+   "tax_category_id": 2,
+   "name": "Loose Sulphur-free Refined Sugar per kg",
+   "sku": "GRA-002",
+   "hsn_sac": "1701",
+   "selling_price": 4600,
+   "purchase_cost": 3900,
+   "last_purchase_cost": 3900,
+   "reorder_level": "50.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "GST 5% (Essentials/Groceries)",
+    "rate": "5.00",
+    "hsn_sac": "1006",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "Kilogram",
+    "code": "kg",
+    "allow_fractional": true,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 18,
+    "shop_id": 1,
+    "product_id": 18,
+    "quantity": "160.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 18,
+     "shop_id": 1,
+     "product_id": 18,
+     "barcode": "2000000000025",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "shop_id": 1,
+   "category_id": 6,
+   "unit_id": 1,
+   "tax_category_id": 2,
+   "name": "Everest Pure Turmeric Powder (Haldi) 200g",
+   "sku": "SPI-001",
+   "hsn_sac": "0910",
+   "selling_price": 5800,
+   "purchase_cost": 4600,
+   "last_purchase_cost": 4600,
+   "reorder_level": "15.000",
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z",
+   "tax_category": {
+    "id": 2,
+    "shop_id": 1,
+    "name": "GST 5% (Essentials/Groceries)",
+    "rate": "5.00",
+    "hsn_sac": "1006",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "unit": {
+    "id": 1,
+    "shop_id": 1,
+    "name": "Pieces",
+    "code": "pcs",
+    "allow_fractional": false,
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "stock_balance": {
+    "id": 19,
+    "shop_id": 1,
+    "product_id": 19,
+    "quantity": "40.000",
+    "created_at": "2026-12-25T12:53:30.000000Z",
+    "updated_at": "2026-12-25T12:53:30.000000Z"
+   },
+   "barcodes": [
+    {
+     "id": 19,
+     "shop_id": 1,
+     "product_id": 19,
+     "barcode": "8901786101017",
+     "created_at": "2026-12-25T12:53:30.000000Z",
+     "updated_at": "2026-12-25T12:53:30.000000Z"
+    }
+   ]
+  }
+ ],
+ "customers": [
+  {
+   "id": 1,
+   "shop_id": 1,
+   "name": "Walk-in Customer",
+   "phone": null,
+   "address": "Store Counter",
+   "gstin": null,
+   "state_code": "24",
+   "credit_limit": 0,
+   "opening_balance": 0,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 2,
+   "shop_id": 1,
+   "name": "Rajesh Patel (Patel Provisions B2B)",
+   "phone": "9825012345",
+   "address": "Shop 4, Sabarmati Wholesale Market, Ahmedabad, Gujarat",
+   "gstin": "24ABCDE1234F1Z5",
+   "state_code": "24",
+   "credit_limit": 5000000,
+   "opening_balance": 1250000,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 4,
+   "shop_id": 1,
+   "name": "Amit Verma",
+   "phone": "9879544332",
+   "address": "Flat 12, Green Acres Apartment, Satellite, Ahmedabad",
+   "gstin": null,
+   "state_code": "24",
+   "credit_limit": 500000,
+   "opening_balance": 0,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  },
+  {
+   "id": 3,
+   "shop_id": 1,
+   "name": "Sunita Sharma",
+   "phone": "9898011223",
+   "address": "B-402, Shivalik Residency, Navrangpura, Ahmedabad",
+   "gstin": null,
+   "state_code": "24",
+   "credit_limit": 1000000,
+   "opening_balance": 150000,
+   "contact_consent": true,
+   "is_active": true,
+   "created_at": "2026-12-25T12:53:30.000000Z",
+   "updated_at": "2026-12-25T12:53:30.000000Z"
+  }
+ ]
+}

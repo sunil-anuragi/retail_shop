@@ -1,0 +1,15 @@
+{
+ "batch_id": 1,
+ "summary": {
+  "total": 1,
+  "created": 1,
+  "rejected": 0
+ },
+ "results": [
+  {
+   "client_txn_id": "514bab79-5484-4ab2-b848-e831af9e414c",
+   "status": "created",
+   "invoice_number": "KR-A26-000020"
+  }
+ ]
+}
