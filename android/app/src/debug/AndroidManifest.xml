@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Development servers are plain http. Release builds need https. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>
