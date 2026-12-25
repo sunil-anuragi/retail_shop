@@ -69,7 +69,8 @@ class PagedLoader<T> {
         total.value = result.total;
         isOfflineData.value = false;
         status.value = ApiStatus(
-          data: page == 1 ? result.data : [...status.value.data, ...result.data],
+          data:
+              page == 1 ? result.data : [...status.value.data, ...result.data],
         );
       },
       onError: (msg) => _failed(msg, page, id),

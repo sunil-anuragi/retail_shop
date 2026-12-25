@@ -40,13 +40,10 @@ class SyncController extends BaseController {
   void onInit() {
     super.onInit();
     ready;
-    _connection = Connectivity().onConnectivityChanged.listen(
-      (result) {
-        isOnline.value = !result.contains(ConnectivityResult.none);
-        if (isOnline.value) flush();
-      },
-      onError: (e) => logger('Connection state not available: $e'),
-    );
+    _connection = Connectivity().onConnectivityChanged.listen((result) {
+      isOnline.value = !result.contains(ConnectivityResult.none);
+      if (isOnline.value) flush();
+    }, onError: (e) => logger('Connection state not available: $e'));
   }
 
   @override
@@ -62,9 +59,8 @@ class SyncController extends BaseController {
     );
   }
 
-  Future<void> _save() => _userDetails.savePendingSales(
-    pending.map((e) => e.toJson()).toList(),
-  );
+  Future<void> _save() =>
+      _userDetails.savePendingSales(pending.map((e) => e.toJson()).toList());
 
   Future<void> addPending(PendingSale sale) async {
     await ready;
@@ -89,8 +85,7 @@ class SyncController extends BaseController {
       final List<PendingSale> batch =
           pending
               .where(
-                (e) =>
-                    e.shopId == shopId && (retryRefused || e.error == null),
+                (e) => e.shopId == shopId && (retryRefused || e.error == null),
               )
               .toList();
       for (final PendingSale sale in batch) {

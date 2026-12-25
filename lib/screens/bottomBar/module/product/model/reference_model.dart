@@ -26,7 +26,9 @@ class ReferenceModel {
     shop: json['shop'] == null ? null : ShopData.fromJson(json['shop']),
     // PHP encodes an empty settings map as a list.
     settings: ShopSettings(
-      json['settings'] is Map ? Map<String, dynamic>.from(json['settings']) : {},
+      json['settings'] is Map
+          ? Map<String, dynamic>.from(json['settings'])
+          : {},
     ),
     categories: parseList(json['categories'], CategoryData.fromJson),
     products: parseList(json['products'], ProductData.fromJson),

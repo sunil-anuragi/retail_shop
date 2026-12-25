@@ -66,10 +66,8 @@ class TaxEngine {
   static int lineAmount(int quantityMilli, int unitPrice) =>
       _divRound(quantityMilli * unitPrice, 1000);
 
-  static int subtotal(List<TaxLine> items) => items.fold(
-    0,
-    (sum, i) => sum + lineAmount(i.quantityMilli, i.unitPrice),
-  );
+  static int subtotal(List<TaxLine> items) =>
+      items.fold(0, (sum, i) => sum + lineAmount(i.quantityMilli, i.unitPrice));
 
   static int percentOf(int amount, double percent) =>
       _divRound(amount * (percent * 100).round(), 10000);

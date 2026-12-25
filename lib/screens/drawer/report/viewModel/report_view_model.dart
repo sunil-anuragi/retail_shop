@@ -7,8 +7,7 @@ import 'package:retail_shop/util/base_controller.dart';
 
 class ReportViewModel extends BaseController with DaySalesLoader {
   final Rx<DateTime> date = DateTime.now().obs;
-  final Rx<ApiStatus<List<SaleData>>> sales =
-      ApiStatus(data: <SaleData>[]).obs;
+  final Rx<ApiStatus<List<SaleData>>> sales = ApiStatus(data: <SaleData>[]).obs;
 
   DaySummary get summary => DaySummary.fromSales(sales.value.data);
 

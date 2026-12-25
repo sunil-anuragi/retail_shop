@@ -105,9 +105,7 @@ class BillingViewModel extends BaseController {
   // ------------------------------------------------------------------ cart
 
   int quantityInCart(int productId) =>
-      cart
-          .firstWhereOrNull((e) => e.productId == productId)
-          ?.quantityMilli ??
+      cart.firstWhereOrNull((e) => e.productId == productId)?.quantityMilli ??
       0;
 
   /// The shop setting says whether stock may go below zero.

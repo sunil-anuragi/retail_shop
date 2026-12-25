@@ -26,10 +26,8 @@ class CatalogController extends BaseController {
   List<CategoryData> get categories => reference.value.data.categories;
   List<CustomerData> get customers => reference.value.data.customers;
   ShopSettings get settings => reference.value.data.settings;
-  ShopData? get shop =>
-      reference.value.data.shop ?? _auth.authModel.value.shop;
-  UserType get role =>
-      _auth.authModel.value.user?.userType ?? UserType.cashier;
+  ShopData? get shop => reference.value.data.shop ?? _auth.authModel.value.shop;
+  UserType get role => _auth.authModel.value.user?.userType ?? UserType.cashier;
   bool get hasData => reference.value.data.syncedAt != null;
 
   List<ProductData> get lowStock =>
@@ -103,8 +101,8 @@ class CatalogController extends BaseController {
     final List<String> words = query.trim().toLowerCase().split(RegExp(r'\s+'));
     return products.where((e) {
       if (categoryId != null && e.categoryId != categoryId) return false;
-      final String text = '${e.name} ${e.sku} ${e.barcodes.join(' ')}'
-          .toLowerCase();
+      final String text =
+          '${e.name} ${e.sku} ${e.barcodes.join(' ')}'.toLowerCase();
       return words.every(text.contains);
     }).toList();
   }

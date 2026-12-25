@@ -6,7 +6,11 @@ import 'package:retail_shop/screens/authentications/viewModel/authentication_vie
 import 'package:retail_shop/util/base_controller.dart';
 
 class BottomBarViewModel extends BaseController {
-  static const int home = 0, products = 1, billing = 2, sales = 3, customers = 4;
+  static const int home = 0,
+      products = 1,
+      billing = 2,
+      sales = 3,
+      customers = 4;
 
   final AuthenticationViewModel authViewModel = Get.find();
   final CatalogController catalog = Get.find();

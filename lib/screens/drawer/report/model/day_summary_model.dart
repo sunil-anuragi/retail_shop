@@ -66,7 +66,8 @@ class DaySummary {
         item.amount += i.totalAmount;
       }
     }
-    s.gstSlabs = slabs.values.toList()..sort((a, b) => a.rate.compareTo(b.rate));
+    s.gstSlabs =
+        slabs.values.toList()..sort((a, b) => a.rate.compareTo(b.rate));
     s.topItems =
         items.values.toList()..sort((a, b) => b.amount.compareTo(a.amount));
     return s;

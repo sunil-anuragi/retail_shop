@@ -36,9 +36,8 @@ class Money {
 
 /// Quantity is held in thousandths because the backend stores 3 decimals.
 class Quantity {
-  static String format(int milli) => (milli / 1000)
-      .toStringAsFixed(3)
-      .replaceFirst(RegExp(r'\.?0+$'), '');
+  static String format(int milli) =>
+      (milli / 1000).toStringAsFixed(3).replaceFirst(RegExp(r'\.?0+$'), '');
 
   static int? parse(String text) {
     final double? value = double.tryParse(text.trim());

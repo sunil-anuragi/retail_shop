@@ -80,7 +80,8 @@ class _AddCustomerViewState extends State<AddCustomerView> {
                 CustomWidget.customTextFormField(
                   controller: controller.creditLimitController,
                   labelText: 'Credit limit (optional)',
-                  helperText: 'Leave empty if this customer cannot buy on credit',
+                  helperText:
+                      'Leave empty if this customer cannot buy on credit',
                   prefixText: '₹ ',
                   textInputType: const TextInputType.numberWithOptions(
                     decimal: true,

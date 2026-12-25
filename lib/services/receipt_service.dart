@@ -99,8 +99,11 @@ class ReceiptService {
       );
     }
 
-    pw.Widget line() =>
-        pw.Divider(height: 8, thickness: .6, borderStyle: pw.BorderStyle.dashed);
+    pw.Widget line() => pw.Divider(
+      height: 8,
+      thickness: .6,
+      borderStyle: pw.BorderStyle.dashed,
+    );
 
     final List<String> header =
         settings.receiptHeader.split('\n').where((e) => e.isNotEmpty).toList();
